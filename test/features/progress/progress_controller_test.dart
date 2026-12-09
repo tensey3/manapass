@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:testflutter/data/repositories/question_repository.dart' show studyDayKey;
 import 'package:testflutter/features/progress/data/progress_models.dart';
 import 'package:testflutter/features/progress/data/progress_source.dart';
 import 'package:testflutter/features/progress/providers/progress_controller.dart';
 import 'package:testflutter/features/progress/screens/progress_screen.dart';
 import 'package:testflutter/features/progress/widgets/stat_tile.dart';
+import 'package:testflutter/features/progress/widgets/weekly_time_chart.dart';
 
 class _FakeSource implements ProgressSource {
   _FakeSource(this.load_);
@@ -134,12 +136,13 @@ void main() {
 
   group('進捗画面', () {
     testWidgets('記録を表示する', (tester) async {
-      await tester.pumpWidget(_app(() async => const ProgressData(
+      await tester.pumpWidget(_app(() async => ProgressData(
             topics: _topics,
-            answers: [
+            answers: const [
               AnswerRecord(topic: 'データベース', attempts: 4, correct: 3, needsReview: false),
               AnswerRecord(topic: 'ネットワーク', attempts: 1, correct: 0, needsReview: true),
             ],
+            studySecondsByDay: {studyDayKey(DateTime.now()): 1200},
           )));
       await tester.pumpAndSettle();
 
@@ -148,7 +151,8 @@ void main() {
       expect(find.text('1'), findsOneWidget); // 復習が必要
       expect(find.text('75%'), findsOneWidget); // データベース
       expect(find.text('まだ解いていません'), findsOneWidget); // アルゴリズム
-      expect(find.textContaining('学習時間はまだ記録されていません'), findsOneWidget);
+      expect(find.descendant(of: find.byType(StatTile), matching: find.text('20分')), findsOneWidget); // 今日 1200秒
+      expect(find.byType(WeeklyTimeChart), findsOneWidget);
       expect(find.text('まだ模擬試験の記録がありません'), findsOneWidget);
       expect(find.textContaining('まだ問題を解いていません'), findsNothing);
     });
@@ -159,8 +163,9 @@ void main() {
 
       expect(find.textContaining('まだ問題を解いていません'), findsOneWidget);
       expect(find.text('ランダム出題へ'), findsOneWidget);
-      // 上の数字のうち、正答率と学習時間は「—」（0% にしない）
-      expect(find.descendant(of: find.byType(StatTile), matching: find.text('—')), findsNWidgets(2));
+      // 正答率は「—」（0% にしない）。学習時間は 0分
+      expect(find.descendant(of: find.byType(StatTile), matching: find.text('—')), findsOneWidget);
+      expect(find.descendant(of: find.byType(StatTile), matching: find.text('0分')), findsOneWidget);
       expect(find.text('0%'), findsNothing);
     });
 
@@ -187,6 +192,24 @@ void main() {
       expect(find.textContaining('進捗を読み込めませんでした'), findsNothing);
       expect(find.text('正答率'), findsOneWidget);
       expect(calls, 2);
+    });
+  });
+
+  group('weekStudyMinutes', () {
+    test('今週の月〜日の分になる。先週や来週の記録は入らない', () {
+      final minutes = weekStudyMinutes(const {
+        '2026-12-06': 600, // 先週の日曜日
+        '2026-12-07': 90, // 月曜日：1.5分 → 2分
+        '2026-12-09': 1200, // 水曜日：20分
+        '2026-12-13': 60, // 日曜日
+        '2026-12-14': 600, // 来週の月曜日
+      }, DateTime(2026, 12, 9, 15));
+      expect(minutes, [2, 0, 20, 0, 0, 0, 1]);
+    });
+
+    test('月をまたぐ週でも数える', () {
+      final minutes = weekStudyMinutes(const {'2026-11-30': 300, '2026-12-01': 120}, DateTime(2026, 12, 1));
+      expect(minutes, [5, 2, 0, 0, 0, 0, 0]);
     });
   });
 }

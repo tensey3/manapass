@@ -87,7 +87,7 @@ class ProgressScreen extends ConsumerWidget {
       Surface(
         child: minutes == null
             ? const Text(
-                '学習時間はまだ記録されていません（今後対応予定）',
+                '学習時間はまだ記録されていません',
                 style: TextStyle(fontSize: 13, color: ProgressStyle.muted),
               )
             : WeeklyTimeChart(minutes: minutes, todayIndex: state.todayIndex),

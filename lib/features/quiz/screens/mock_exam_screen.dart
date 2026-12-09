@@ -93,9 +93,12 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
     // 答えた問題だけ記録する（進捗・復習で使う）。記録できなくても結果は出す。
     final repository = ref.read(questionRepositoryProvider);
     var failed = false;
+    // かかった時間（最大で制限時間）を、答えた問題で分けて学習時間にする
+    final spent = (widget.timeLimit - _end.difference(DateTime.now())).inSeconds.clamp(0, widget.timeLimit.inSeconds);
+    final perQuestion = _answers.isEmpty ? 0 : (spent / _answers.length).round();
     for (final entry in _answers.entries) {
       try {
-        await repository.recordAnswer(widget.questions[entry.key], entry.value);
+        await repository.recordAnswer(widget.questions[entry.key], entry.value, studySeconds: perQuestion);
       } catch (_) {
         failed = true;
       }

@@ -9,9 +9,15 @@ import 'progress_models.dart';
 
 /// 進捗の計算に使う、保存されている記録。
 class ProgressData {
-  const ProgressData({required this.answers, required this.topics, this.mockResults = const []});
+  const ProgressData({
+    required this.answers,
+    required this.topics,
+    this.mockResults = const [],
+    this.studySecondsByDay = const {},
+  });
 
   final List<AnswerRecord> answers;
+  final Map<String, int> studySecondsByDay; // 日付（2026-12-09）→ その日に問題を解いた秒数
   final List<String> topics; // 問題にある分野すべて（まだ解いていない分野も表示するため）
   final List<MockResult> mockResults;
 }
@@ -67,7 +73,16 @@ class FirestoreProgressSource implements ProgressSource {
         if (topicById[doc.id] case final topic?)
           if (AnswerRecord.fromFirestore(doc.data(), topic: topic) case final record?) record,
     ];
-    return ProgressData(answers: answers, topics: topics);
+    // 学習時間は、もう無い問題の記録も含めて数える
+    final studySeconds = <String, int>{};
+    for (final doc in records.docs) {
+      if (doc.data()['secondsByDay'] case final Map<String, dynamic> byDay) {
+        for (final MapEntry(:key, :value) in byDay.entries) {
+          if (value is num) studySeconds[key] = (studySeconds[key] ?? 0) + value.toInt();
+        }
+      }
+    }
+    return ProgressData(answers: answers, topics: topics, studySecondsByDay: studySeconds);
   }
 }
 

@@ -37,6 +37,13 @@ void refreshAnswerCounts(WidgetRef ref) {
 }
 
 /// 1問ずつ解く：選んだらすぐ答え合わせ → 正解/不正解 → 次へ。最後まで行くと結果画面。
+/// 1問に数える学習時間の上限。開いたまま離れても、それ以上は数えない。
+const maxStudySecondsPerQuestion = 5 * 60;
+
+/// [shownAt] から今までの秒数（1秒〜5分）。
+int studySecondsSince(DateTime shownAt) =>
+    DateTime.now().difference(shownAt).inSeconds.clamp(1, maxStudySecondsPerQuestion);
+
 class QuestionAnswerScreen extends ConsumerStatefulWidget {
   const QuestionAnswerScreen({super.key, required this.title, required this.questions, this.startIndex = 0});
 
@@ -54,6 +61,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
   late int _index = widget.startIndex.clamp(0, widget.questions.length - 1);
   int? _selected;
   bool _answered = false;
+  DateTime _shownAt = DateTime.now(); // この問題を出した時刻（学習時間を数える）
 
   Question get _q => widget.questions[_index];
   bool get _correct => _selected == _q.answerIndex;
@@ -73,14 +81,14 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
       _answered = true;
       _results[_index] = selected == _q.answerIndex;
     });
-    _record(_q, selected);
+    _record(_q, selected, studySecondsSince(_shownAt));
   }
 
   /// 解答を記録する（進捗・復習・問題一覧・ホームがこの記録を使う）。
   /// 記録できなくても続けられるように、失敗はお知らせだけ出す。
-  Future<void> _record(Question question, int selected) async {
+  Future<void> _record(Question question, int selected, int seconds) async {
     try {
-      await ref.read(questionRepositoryProvider).recordAnswer(question, selected);
+      await ref.read(questionRepositoryProvider).recordAnswer(question, selected, studySeconds: seconds);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -106,6 +114,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
       _index++;
       _selected = null;
       _answered = false;
+      _shownAt = DateTime.now();
     });
     _scroll.jumpTo(0);
   }

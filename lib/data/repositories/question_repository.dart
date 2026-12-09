@@ -323,7 +323,8 @@ class QuestionRepository {
 
   // ⑦ 解答を記録する（進捗画面と復習画面がこの記録を使う）
   // users/{uid}/questionProgress/{問題ID} に、解いた回数・間違えた回数・復習が必要かを保存
-  Future<void> recordAnswer(Question question, int selectedIndex) async {
+  /// [studySeconds] はこの問題にかかった時間。その日の学習時間として足す（進捗の「今週の学習時間」）。
+  Future<void> recordAnswer(Question question, int selectedIndex, {int studySeconds = 0}) async {
   if (selectedIndex < 0 || selectedIndex >= question.choices.length) {
   throw ArgumentError.value(selectedIndex, 'selectedIndex');
   }
@@ -348,6 +349,7 @@ class QuestionRepository {
   if (!isCorrect) 'lastWrongAnswerIndex': selectedIndex,
   'lastAnsweredCorrectly': isCorrect,
   'lastAnsweredAt': FieldValue.serverTimestamp(),
+  if (studySeconds > 0) 'secondsByDay': {studyDayKey(DateTime.now()): FieldValue.increment(studySeconds)},
   }, SetOptions(merge: true));
   });
   }
@@ -363,3 +365,7 @@ class QuestionRepository {
   return userId;
   }
 }
+
+/// 学習時間を日ごとにまとめるときの日付の名前（例：2026-12-09）。端末の日付で数える。
+String studyDayKey(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';

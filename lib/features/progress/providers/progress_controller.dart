@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../data/repositories/question_repository.dart' show studyDayKey;
 import '../data/progress_models.dart';
 import '../data/progress_source.dart';
 
@@ -35,7 +36,7 @@ class ProgressState {
 }
 
 /// [now] を変えると、その日から見た進捗になる（テスト用）。
-/// [studyMinutes] は月〜日の学習時間。学習時間はまだどこにも記録されていないので、今は null。
+/// [studyMinutes] は月〜日の学習時間（分）。null なら「まだ記録がない」と表示する。
 ProgressState buildProgress({
   required List<AnswerRecord> answers,
   required List<String> topics,
@@ -73,6 +74,15 @@ ProgressState buildProgress({
   );
 }
 
+/// 今週（月〜日）の日ごとの学習時間（分）。[secondsByDay] は 日付 → 秒。
+List<int> weekStudyMinutes(Map<String, int> secondsByDay, DateTime now) {
+  final monday = DateTime(now.year, now.month, now.day - (now.weekday - 1));
+  return [
+    for (var i = 0; i < 7; i++)
+      ((secondsByDay[studyDayKey(DateTime(monday.year, monday.month, monday.day + i))] ?? 0) / 60).round(),
+  ];
+}
+
 /// 進捗。ログインしていなければ null。
 /// 画面を開くたびに読み込み直す（問題を解いたあとに戻ってきても新しい数字になる）。
 final progressProvider = FutureProvider.autoDispose<ProgressState?>((ref) async {
@@ -82,6 +92,7 @@ final progressProvider = FutureProvider.autoDispose<ProgressState?>((ref) async 
     answers: data.answers,
     topics: data.topics,
     mockResults: data.mockResults,
+    studyMinutes: weekStudyMinutes(data.studySecondsByDay, DateTime.now()),
     now: DateTime.now(),
   );
 });
