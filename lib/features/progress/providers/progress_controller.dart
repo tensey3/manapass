@@ -24,7 +24,7 @@ class ProgressState {
     required this.mockResults,
   });
 
-  final int? accuracyPercent; // 全体の正答率。まだ1問も解いていなければ null
+  final int? accuracyPercent; // 全体の正答率（1問1回、最後の答えで数える）。まだ1問も解いていなければ null
   final List<int?>? weekMinutes; // 月〜日の学習時間（分）。今日より後の日は null。記録がなければ全体が null
   final int todayIndex; // 0 = 月曜日
   final int questionsDone; // 解いた問題の数
@@ -44,16 +44,17 @@ ProgressState buildProgress({
   List<MockResult> mockResults = const [],
   required DateTime now,
 }) {
-  final attempts = answers.fold(0, (sum, a) => sum + a.attempts);
-  final correct = answers.fold(0, (sum, a) => sum + a.correct);
+  // 正答率は「解いた問題のうち、最後に正解した問題の割合」。
+  // 前に間違えても、解き直して正解すれば正解として数える（何回も解いた問題が多く数えられることもない）。
+  int? percentOf(Iterable<AnswerRecord> rows) {
+    final list = rows.toList();
+    if (list.isEmpty) return null;
+    return (list.where((a) => a.lastCorrect).length * 100 / list.length).round();
+  }
+
   final todayIndex = now.weekday - 1;
 
-  SubjectAccuracy subject(String name) {
-    final rows = answers.where((a) => a.topic == name);
-    final tries = rows.fold(0, (sum, a) => sum + a.attempts);
-    final right = rows.fold(0, (sum, a) => sum + a.correct);
-    return SubjectAccuracy(name, tries == 0 ? null : (right * 100 / tries).round());
-  }
+  SubjectAccuracy subject(String name) => SubjectAccuracy(name, percentOf(answers.where((a) => a.topic == name)));
 
   // 問題の分野に加えて、記録だけにある分野も出す
   final names = [...topics];
@@ -62,7 +63,7 @@ ProgressState buildProgress({
   }
 
   return ProgressState(
-    accuracyPercent: attempts == 0 ? null : (correct * 100 / attempts).round(),
+    accuracyPercent: percentOf(answers),
     weekMinutes: studyMinutes == null
         ? null
         : [for (var i = 0; i < 7; i++) i <= todayIndex ? studyMinutes[i] : null],

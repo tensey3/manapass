@@ -76,14 +76,36 @@ void main() {
         topics: _topics,
         now: _wednesday,
       );
-      expect(state.accuracyPercent, 60); // 3 / 5
+      expect(state.accuracyPercent, 33); // 最後に正解した問題 1 / 解いた問題 3
       expect(state.questionsDone, 3);
       expect(state.toReview, 2);
       expect(state.todayIndex, 2);
       expect(
         [for (final s in state.subjects) (s.name, s.percent)],
-        [('データベース', 75), ('ネットワーク', 0), ('アルゴリズム', null)],
+        [('データベース', 50), ('ネットワーク', 0), ('アルゴリズム', null)],
       );
+    });
+
+    test('前に間違えても、最後に正解していれば正解として数える', () {
+      final state = buildProgress(
+        answers: const [
+          AnswerRecord(topic: 'データベース', attempts: 5, correct: 1, needsReview: false, lastCorrect: true),
+          AnswerRecord(topic: 'データベース', attempts: 1, correct: 1, needsReview: false, lastCorrect: true),
+        ],
+        topics: _topics,
+        now: _wednesday,
+      );
+      expect(state.accuracyPercent, 100);
+    });
+
+    test('Firestore の記録の lastAnsweredCorrectly を使う', () {
+      final r = AnswerRecord.fromFirestore(
+        {'attempts': 3, 'wrongCount': 2, 'needsReview': false, 'lastAnsweredCorrectly': true},
+        topic: 'データベース',
+      )!;
+      expect(r.lastCorrect, isTrue);
+      final old = AnswerRecord.fromFirestore({'attempts': 1, 'wrongCount': 1, 'needsReview': true}, topic: 'x')!;
+      expect(old.lastCorrect, isFalse);
     });
 
     test('まだ1問も解いていなければ、正答率はなし（0% にしない）', () {
@@ -146,10 +168,10 @@ void main() {
           )));
       await tester.pumpAndSettle();
 
-      expect(find.text('60%'), findsOneWidget); // 正答率 3 / 5
+      expect(find.text('50%'), findsOneWidget); // 正答率：最後に正解した問題 1 / 2
       expect(find.text('2'), findsOneWidget); // 解いた問題
       expect(find.text('1'), findsOneWidget); // 復習が必要
-      expect(find.text('75%'), findsOneWidget); // データベース
+      expect(find.text('100%'), findsOneWidget); // データベース（最後に正解）
       expect(find.text('まだ解いていません'), findsOneWidget); // アルゴリズム
       expect(find.descendant(of: find.byType(StatTile), matching: find.text('20分')), findsOneWidget); // 今日 1200秒
       expect(find.byType(WeeklyTimeChart), findsOneWidget);

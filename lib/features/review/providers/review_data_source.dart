@@ -208,20 +208,18 @@ class FirestoreReviewDataSource implements ReviewDataSource {
       final qData = questionsById[id];
       if (prog == null || qData == null) continue;
 
-      final attempts = _readInt(prog['attempts'], fallback: 0);
-      final wrongCount = _readInt(prog['wrongCount'], fallback: 0);
       final needsReview = prog['needsReview'] == true;
       final lastWrongIndex = _readInt(prog['lastWrongAnswerIndex'], fallback: -1);
 
       final areaLabel = _resolveAreaLabel(qData);
       final cardBadge = _resolveCardBadge(qData);
 
-      final safeAttempts = attempts > 0 ? attempts : (wrongCount > 0 ? wrongCount : 1);
-      final safeWrong = wrongCount.clamp(0, safeAttempts);
-      final safeCorrect = (safeAttempts - safeWrong).clamp(0, safeAttempts);
+      // 正答率は進捗画面と同じ数え方：1問1回、最後の答えが正解なら正解
+      final last = prog['lastAnsweredCorrectly'];
+      final lastCorrect = last is bool ? last : !needsReview;
 
-      totalsByArea[areaLabel] = (totalsByArea[areaLabel] ?? 0) + safeAttempts;
-      correctsByArea[areaLabel] = (correctsByArea[areaLabel] ?? 0) + safeCorrect;
+      totalsByArea[areaLabel] = (totalsByArea[areaLabel] ?? 0) + 1;
+      correctsByArea[areaLabel] = (correctsByArea[areaLabel] ?? 0) + (lastCorrect ? 1 : 0);
 
       if (needsReview) {
         final choices = _readStringList(qData['choices'] ?? qData['options']);
