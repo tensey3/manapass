@@ -36,7 +36,7 @@ void refreshAnswerCounts(WidgetRef ref) {
   ref.invalidate(homeProvider);
 }
 
-/// 1問ずつ解く：選ぶ → 解答する → 正解/不正解 → 次へ。最後まで行くと結果画面。
+/// 1問ずつ解く：選んだらすぐ答え合わせ → 正解/不正解 → 次へ。最後まで行くと結果画面。
 class QuestionAnswerScreen extends ConsumerStatefulWidget {
   const QuestionAnswerScreen({super.key, required this.title, required this.questions, this.startIndex = 0});
 
@@ -65,10 +65,11 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
     super.dispose();
   }
 
-  void _submit() {
-    final selected = _selected;
-    if (selected == null) return;
+  /// 選択肢を押したら、すぐ答え合わせする（「解答する」ボタンは使わない）。
+  void _submit(int selected) {
+    if (_answered) return;
     setState(() {
+      _selected = selected;
       _answered = true;
       _results[_index] = selected == _q.answerIndex;
     });
@@ -176,7 +177,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
                         ChoicesView(
                           question: _q,
                           stateOf: _stateOf,
-                          onSelect: _answered ? null : (i) => setState(() => _selected = i),
+                          onSelect: _answered ? null : _submit,
                         ),
                       ],
                     ),
@@ -184,26 +185,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
                 ),
               ),
             ),
-            if (!_answered)
-              Container(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.track, width: 2))),
-                child: Center(
-                  child: SizedBox(
-                    width: 760,
-                    height: 50,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: AppColors.primary,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      ),
-                      onPressed: _selected == null ? null : _submit,
-                      child: const Text('解答する', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-                    ),
-                  ),
-                ),
-              )
-            else
+            if (_answered)
               JudgeBanner(
                 correct: _correct,
                 answerLabel: choiceLabel(_q.answerIndex),

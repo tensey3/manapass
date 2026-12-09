@@ -8,7 +8,7 @@ import '../../../data/repositories/question_repository.dart';
 import '../../quiz/screens/question_answer_screen.dart';
 import '../providers/question_list_controller.dart';
 
-/// 問題画面：ランダムクイズ・模擬試験・写真から追加 と、年度別の問題（科目A / 科目B）。
+/// 問題画面：ランダムクイズ・模擬試験 と、年度別の問題（科目A / 科目B）。
 class QuestionListScreen extends ConsumerWidget {
   const QuestionListScreen({super.key});
 
@@ -35,8 +35,6 @@ class QuestionListScreen extends ConsumerWidget {
                 _ActionButton(icon: Icons.shuffle_rounded, label: 'ランダムクイズ', onTap: () => context.push(Routes.randomQuiz)),
                 const SizedBox(width: 16),
                 _ActionButton(icon: Icons.timer, label: '模擬試験', onTap: () => context.push(Routes.mockExam)),
-                const SizedBox(width: 16),
-                _ActionButton(icon: Icons.camera_alt, label: '写真から追加', onTap: () => context.push(Routes.addFromPhoto)),
               ],
             ),
             const SizedBox(height: 24),

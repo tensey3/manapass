@@ -29,7 +29,8 @@ class FuriganaText extends StatelessWidget {
     final linkStyle = baseStyle.copyWith(
       decoration: TextDecoration.underline,
       decorationStyle: TextDecorationStyle.dotted,
-      decorationColor: AppColors.primary.withValues(alpha: 0.6),
+      decorationColor: AppColors.primary,
+      decorationThickness: 2, // 細いと見えにくいので太めにする
     );
     final rubyStyle = inherited.merge(TextStyle(
       fontSize: size * rubyScale,

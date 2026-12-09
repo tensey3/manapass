@@ -40,14 +40,13 @@ void main() {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
         await tester.pump();
 
-        // 正解を選んで解答する
+        // 正解を押す（押すとすぐ答え合わせ）
         final label = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ'][q.answerIndex];
         final target = find.text(label).last;
         await tester.ensureVisible(target);
         await tester.tap(target);
         await tester.pump();
-        await tester.tap(find.text('解答する'));
-        await tester.pump();
+        expect(find.text('解答する'), findsNothing);
         expect(find.text('正解！'), findsOneWidget, reason: '${q.id}');
         expect(tester.takeException(), isNull, reason: '${q.id}');
       }
