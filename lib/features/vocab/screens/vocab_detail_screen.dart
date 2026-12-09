@@ -87,7 +87,7 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
                           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                         ),
                         const SizedBox(height: 4),
-                        const Text(
+                        Text(
                           'タップして英語を見る',
                           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
                         ),
@@ -134,7 +134,7 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
                 onPressed: () => setState(() => _showAllQuestions = true),
                 child: Text(
                   'ほかに$rest問を見る',
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
                 ),
               ),
             ),

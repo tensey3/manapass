@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/question_repository.dart';
 import '../../quiz/screens/mock_exam_screen.dart';
 import '../../quiz/screens/question_answer_screen.dart';
@@ -94,7 +95,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: isSubjectA ? Colors.blue : Colors.grey[600],
+                            color: isSubjectA ? AppColors.primary : Colors.grey[600],
                           ),
                         ),
                       ),
@@ -118,7 +119,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: !isSubjectA ? Colors.blue : Colors.grey[600],
+                            color: !isSubjectA ? AppColors.primary : Colors.grey[600],
                           ),
                         ),
                       ),
@@ -183,7 +184,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
               height: 48,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -221,7 +222,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: Row(
         children: [
-          Icon(icon, color: Colors.blue[600], size: 22),
+          Icon(icon, color: AppColors.primary, size: 22),
           const SizedBox(width: 16),
           Expanded(
             child: Column(

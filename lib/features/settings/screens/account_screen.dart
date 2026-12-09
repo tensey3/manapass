@@ -80,10 +80,10 @@ class AccountScreen extends ConsumerWidget {
                 width: 56,
                 height: 56,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(color: SettingsStyle.tint, shape: BoxShape.circle),
+                decoration: BoxDecoration(color: SettingsStyle.tint, shape: BoxShape.circle),
                 child: Text(
                   name.isEmpty ? '?' : name.characters.first.toUpperCase(),
-                  style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: SettingsStyle.primaryText),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: SettingsStyle.primaryText),
                 ),
               ),
               const SizedBox(width: 14),

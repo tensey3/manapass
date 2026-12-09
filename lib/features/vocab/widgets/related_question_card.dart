@@ -79,7 +79,7 @@ TextSpan _highlight(String text, String word, TextStyle style) {
         if (i > 0)
           TextSpan(
             text: word,
-            style: const TextStyle(fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
+            style: TextStyle(fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
           ),
         TextSpan(text: parts[i]),
       ],

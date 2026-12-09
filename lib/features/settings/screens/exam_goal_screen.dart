@@ -80,12 +80,12 @@ class _ExamGoalFormState extends ConsumerState<_ExamGoalForm> {
           ),
           child: Row(
             children: [
-              const Icon(Icons.auto_graph_rounded, color: SettingsStyle.primaryText),
+              Icon(Icons.auto_graph_rounded, color: SettingsStyle.primaryText),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   'このペースで、試験日までに約${days * _goal}問',
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: SettingsStyle.primaryText),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: SettingsStyle.primaryText),
                 ),
               ),
             ],

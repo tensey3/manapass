@@ -114,7 +114,7 @@ class _ActionButton extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: Colors.blue[600], size: 24),
+              Icon(icon, color: AppColors.primary, size: 24),
               const SizedBox(height: 8),
               Text(label,
                   textAlign: TextAlign.center,
@@ -162,7 +162,7 @@ class _SubjectTabs extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: s == selected ? Colors.blue : Colors.grey[600],
+                      color: s == selected ? AppColors.primary : Colors.grey[600],
                     ),
                   ),
                 ),
@@ -204,8 +204,8 @@ class _ExamCard extends StatelessWidget {
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(color: Colors.blue[50], borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(Icons.folder, color: Colors.blue, size: 20),
+                  decoration: BoxDecoration(color: AppColors.menuSelectedBg, borderRadius: BorderRadius.circular(8)),
+                  child: Icon(Icons.folder, color: AppColors.primary, size: 20),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -232,7 +232,7 @@ class _ExamCard extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: total > 0 ? (solved / total).clamp(0.0, 1.0) : 0,
                           backgroundColor: Colors.grey[200],
-                          color: done ? AppColors.success : Colors.blue,
+                          color: done ? AppColors.success : AppColors.primary,
                           minHeight: 6,
                         ),
                       ),

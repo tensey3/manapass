@@ -34,7 +34,7 @@ class GoalStepper extends StatelessWidget {
               TextSpan(children: [
                 TextSpan(
                   text: '$value',
-                  style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: SettingsStyle.primary),
+                  style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: SettingsStyle.primary),
                 ),
                 const TextSpan(text: ' 問', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
               ]),

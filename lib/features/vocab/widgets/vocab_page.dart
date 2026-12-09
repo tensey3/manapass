@@ -6,12 +6,12 @@ import '../../../core/theme/app_theme.dart';
 
 /// 単語帳で使う色と角の丸さ。
 abstract final class VocabStyle {
-  static const primary = AppColors.primary;
+  static Color get primary => AppColors.primary;
   static const ink = AppColors.textStrong;
   static const muted = AppColors.textMuted;
   static const correct = AppColors.success;
-  static const tint = AppColors.menuSelectedBg;
-  static const primaryText = AppColors.menuSelectedText;
+  static Color get tint => AppColors.menuSelectedBg;
+  static Color get primaryText => AppColors.menuSelectedText;
   static const line = Color(0xFFE4E8EE);
   static const soft = Color(0xFFF2F5F9);
   static const correctText = Color(0xFF1F8A3A);

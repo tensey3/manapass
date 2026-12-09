@@ -24,7 +24,7 @@ class DateChangeButton extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Row(
               children: [
-                const Icon(Icons.event_rounded, color: SettingsStyle.primary, size: 30),
+                Icon(Icons.event_rounded, color: SettingsStyle.primary, size: 30),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -41,7 +41,7 @@ class DateChangeButton extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Text(
+                Text(
                   '変更',
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: SettingsStyle.primaryText),
                 ),

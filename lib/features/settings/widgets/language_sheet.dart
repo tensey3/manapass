@@ -34,7 +34,7 @@ void showLanguageSheet(BuildContext context, WidgetRef ref) {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SettingsStyle.smallRadius)),
                     title: Text(name, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
                     trailing: current == code
-                        ? const Icon(Icons.check_circle_rounded, color: SettingsStyle.primary)
+                        ? Icon(Icons.check_circle_rounded, color: SettingsStyle.primary)
                         : null,
                     onTap: () {
                       ref.read(settingsProvider.notifier).setLanguage(code);

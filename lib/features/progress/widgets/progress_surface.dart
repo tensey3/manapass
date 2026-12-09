@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_theme.dart';
+
 /// 進捗画面で使う色。
 abstract final class ProgressStyle {
   static const ink = Color(0xFF374151);
   static const muted = Color(0xFF8C97A8);
-  static const blue = Color(0xFF3185DE);
-  static const lightBlue = Color(0xFFAFD4FF);
+  // テーマカラーに合わせる
+  static Color get blue => AppColors.primary;
+  static Color get lightBlue => AppColors.menuSelectedBorder;
   static const line = Color(0xFFEDF0F5);
   static const track = Color(0xFFF0F3F8);
   static const green = Color(0xFF32C451);

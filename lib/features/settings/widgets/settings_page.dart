@@ -6,12 +6,12 @@ import '../../../core/theme/app_theme.dart';
 
 /// 設定画面で使う色と角の丸さ。
 abstract final class SettingsStyle {
-  static const primary = AppColors.primary;
+  static Color get primary => AppColors.primary;
   static const ink = AppColors.textStrong;
   static const muted = AppColors.textMuted;
   static const correct = AppColors.success;
-  static const tint = AppColors.menuSelectedBg; // 選択中の項目の薄い背景
-  static const primaryText = AppColors.menuSelectedText; // 薄い背景の上の文字
+  static Color get tint => AppColors.menuSelectedBg; // 選択中の項目の薄い背景
+  static Color get primaryText => AppColors.menuSelectedText; // 薄い背景の上の文字
   static const line = Color(0xFFE4E8EE);
   static const soft = Color(0xFFF2F5F9);
   static const wrongText = Color(0xFFC62828);

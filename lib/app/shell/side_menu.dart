@@ -66,7 +66,7 @@ class _Brand extends StatelessWidget {
             color: AppColors.menuSelectedBg,
             borderRadius: BorderRadius.circular(12),
           ),
-          child: const Icon(Icons.school_rounded, color: AppColors.primary),
+          child: Icon(Icons.school_rounded, color: AppColors.primary),
         ),
         const SizedBox(width: 12),
         Text(
