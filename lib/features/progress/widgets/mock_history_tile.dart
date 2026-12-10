@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../data/progress_models.dart';
 import 'progress_surface.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 模擬試験の記録（新しい順）。
 class MockHistoryList extends StatelessWidget {
@@ -13,8 +14,8 @@ class MockHistoryList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (results.isEmpty) {
-      return const Surface(
-        child: Text('まだ模擬試験の記録がありません', style: TextStyle(fontSize: 13, color: ProgressStyle.muted)),
+      return Surface(
+        child: Text(tr('まだ模擬試験の記録がありません'), style: TextStyle(fontSize: 13, color: ProgressStyle.muted)),
       );
     }
     return Surface(
@@ -45,18 +46,18 @@ class MockHistoryTile extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-              '${DateFormat('M月d日(E)', 'ja').format(result.date)}・科目${result.subject}',
+              tr('{date}・科目{subject}', {'date': DateFormat.MMMEd(dateLocale).format(result.date), 'subject': result.subject}),
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 3),
             Text(
-              '${result.correct}/${result.total}問正解・${time.inMinutes}分$seconds秒',
+              tr('{correct}/{total}問正解・{min}分{sec}秒', {'correct': result.correct, 'total': result.total, 'min': time.inMinutes, 'sec': seconds}),
               style: const TextStyle(fontSize: 10, color: ProgressStyle.muted),
             ),
           ]),
         ),
         Tooltip(
-          message: result.passed ? '合格の目安（60%）に届いています' : '合格の目安（60%）に届いていません',
+          message: result.passed ? tr('合格の目安（60%）に届いています') : tr('合格の目安（60%）に届いていません'),
           child: Icon(
             result.passed ? Icons.check_circle : Icons.cancel,
             color: result.passed ? ProgressStyle.green : ProgressStyle.red,

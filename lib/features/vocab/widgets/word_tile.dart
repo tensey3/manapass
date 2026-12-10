@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/vocab_data.dart';
 import 'vocab_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 単語帳の一覧の1行：左に単語と読み、右に英語の意味。
 /// [showReading] = 設定でふりがなを表示するか。[hideMeaning] = 3回調べたので英語を隠すか。
@@ -44,8 +45,8 @@ class WordTile extends StatelessWidget {
           Expanded(
             flex: 6,
             child: hideMeaning
-                ? const Text(
-                    '英語は隠しています',
+                ? Text(
+                    tr('英語は隠しています'),
                     textAlign: TextAlign.right,
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                   )

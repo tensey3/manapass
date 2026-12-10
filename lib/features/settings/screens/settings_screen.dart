@@ -11,6 +11,7 @@ import '../settings_routes.dart';
 import '../widgets/language_sheet.dart';
 import '../widgets/settings_page.dart';
 import '../widgets/settings_tile.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 設定：アカウント、学習、表示（見た目と言語）、このアプリについて。
 class SettingsScreen extends ConsumerWidget {
@@ -23,50 +24,50 @@ class SettingsScreen extends ConsumerWidget {
     final account = ref.watch(accountProvider);
 
     return SettingsPage(
-      title: '設定',
+      title: tr('設定'),
       showBack: false,
       children: [
         SettingsGroup(
           children: [
             SettingsRow(
               icon: Icons.person_rounded,
-              title: 'アカウント',
-              value: account?.name ?? 'ログインしていません',
+              title: tr('アカウント'),
+              value: account?.name ?? tr('ログインしていません'),
               onTap: () => context.push(SettingsRoutes.account),
             ),
           ],
         ),
         const SizedBox(height: 22),
         SettingsGroup(
-          title: '学習',
+          title: tr('学習'),
           children: [
             SettingsRow(
               icon: Icons.event_rounded,
-              title: '試験日と目標',
-              value: goal == null ? null : DateFormat.MMMEd('ja').format(goal.examDate),
+              title: tr('試験日と目標'),
+              value: goal == null ? null : DateFormat.MMMEd(dateLocale).format(goal.examDate),
               onTap: () => context.push(SettingsRoutes.examGoal),
             ),
             SettingsRow(
               icon: Icons.translate_rounded,
-              title: 'ふりがな・英語サポート',
-              value: settings == null ? null : (settings.furigana ? 'オン' : 'オフ'),
+              title: tr('ふりがな・英語サポート'),
+              value: settings == null ? null : (settings.furigana ? tr('オン') : tr('オフ')),
               onTap: () => context.push(SettingsRoutes.furigana),
             ),
           ],
         ),
         const SizedBox(height: 22),
         SettingsGroup(
-          title: '表示',
+          title: tr('表示'),
           children: [
             SettingsRow(
               icon: Icons.palette_rounded,
-              title: '見た目',
-              value: settings == null ? null : themePresetOf(settings.themeId).name,
+              title: tr('見た目'),
+              value: settings == null ? null : tr(themePresetOf(settings.themeId).name),
               onTap: () => context.push(SettingsRoutes.appearance),
             ),
             SettingsRow(
               icon: Icons.language_rounded,
-              title: '言語',
+              title: tr('言語'),
               value: settings == null ? null : languageNames[settings.language],
               onTap: () => showLanguageSheet(context, ref),
             ),
@@ -74,30 +75,30 @@ class SettingsScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 22),
         SettingsGroup(
-          title: 'このアプリについて',
+          title: tr('このアプリについて'),
           children: [
             SettingsRow(
               icon: Icons.description_outlined,
-              title: '利用規約',
+              title: tr('利用規約'),
               color: SettingsStyle.muted,
               onTap: () => context.push(SettingsRoutes.terms),
             ),
             SettingsRow(
               icon: Icons.privacy_tip_outlined,
-              title: 'プライバシーポリシー',
+              title: tr('プライバシーポリシー'),
               color: SettingsStyle.muted,
               onTap: () => context.push(SettingsRoutes.privacy),
             ),
             SettingsRow(
               icon: Icons.source_outlined,
-              title: '出典・ライセンス',
-              subtitle: 'IPA 過去問題・辞書データなど',
+              title: tr('出典・ライセンス'),
+              subtitle: tr('IPA 過去問題・辞書データなど'),
               color: SettingsStyle.muted,
               onTap: () => context.push(SettingsRoutes.licenses),
             ),
-            const SettingsRow(
+            SettingsRow(
               icon: Icons.info_outline_rounded,
-              title: 'バージョン',
+              title: tr('バージョン'),
               value: appVersion,
               color: SettingsStyle.muted,
             ),

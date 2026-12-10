@@ -11,6 +11,7 @@ import '../widgets/furigana_toggle_button.dart';
 import '../widgets/option_button.dart';
 import '../widgets/question_body.dart';
 import 'quiz_result_screen.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 問題を解く画面を、サイドメニューなしの全画面で開く。
 /// 閉じたら、問題一覧の「解いた数」とホームの数字を読み直す。
@@ -92,7 +93,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('解答を記録できませんでした（進捗には反映されません）')),
+        SnackBar(content: Text(tr('解答を記録できませんでした（進捗には反映されません）'))),
       );
     }
   }
@@ -141,7 +142,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    tooltip: '閉じる',
+                    tooltip: tr('閉じる'),
                     icon: const Icon(Icons.close_rounded, color: AppColors.textMuted, size: 28),
                   ),
                   Expanded(
@@ -179,7 +180,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         if (_q.number != null)
-                          Text('問${_q.number}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                          Text(tr('問{n}', {'n': _q.number}), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
                         const SizedBox(height: 4),
                         QuestionBody(question: _q),
                         const SizedBox(height: 8),
@@ -198,7 +199,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
               JudgeBanner(
                 correct: _correct,
                 answerLabel: choiceLabel(_q.answerIndex),
-                nextLabel: _isLast ? '結果を見る' : '次へ',
+                nextLabel: _isLast ? tr('結果を見る') : tr('次へ'),
                 onNext: _next,
               ),
           ],

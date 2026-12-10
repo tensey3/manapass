@@ -15,7 +15,7 @@ class _Probe extends StatelessWidget {
 Widget _app(String themeId) {
   AppColors.usePrimary(themePresetOf(themeId).primary);
   return MaterialApp(
-    builder: (context, child) => ThemeRefresher(themeId: themeId, child: child!),
+    builder: (context, child) => ThemeRefresher(refreshKey: themeId, child: child!),
     home: const Scaffold(body: _Probe()),
   );
 }

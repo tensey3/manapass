@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 進捗画面で使う色。
 abstract final class ProgressStyle {
@@ -53,6 +54,6 @@ class SectionTitle extends StatelessWidget {
 /// 分を「2時間40分」「45分」「2時間」のように表示する。
 String formatMinutes(int minutes) {
   final h = minutes ~/ 60, m = minutes % 60;
-  if (h == 0) return '$m分';
-  return m == 0 ? '$h時間' : '$h時間$m分';
+  if (h == 0) return tr('{m}分', {'m': m});
+  return m == 0 ? tr('{h}時間', {'h': h}) : tr('{h}時間{m}分', {'h': h, 'm': m});
 }

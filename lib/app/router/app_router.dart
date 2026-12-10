@@ -21,6 +21,7 @@ import '../../features/question/screens/photo_add_screen.dart';
 import '../../features/review/providers/review_data_source.dart';
 import '../shell/app_shell.dart';
 import 'routes.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 // 準備中のルート（現在未実装のものがあればここに追加）
 const _pendingRoutes = [
@@ -104,7 +105,7 @@ final appRouter = GoRouter(
         for (final path in _pendingRoutes)
           GoRoute(
             path: path,
-            builder: (context, state) => const Center(child: Text('準備中')),
+            builder: (context, state) => Center(child: Text(tr('準備中'))),
           ),
       ],
     ),

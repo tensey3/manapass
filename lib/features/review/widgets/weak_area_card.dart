@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../providers/review_data_source.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 苦手分野カード（設計書 No.12〜20）：分野名・進捗バー(正答率)・%・「>」
 class WeakAreaCard extends StatelessWidget {
@@ -39,7 +40,7 @@ class WeakAreaCard extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: Text(
-                  area.category,
+                  trData(area.category),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontWeight: FontWeight.bold),

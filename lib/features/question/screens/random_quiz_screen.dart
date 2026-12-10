@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/models/question.dart';
 import '../../../data/repositories/question_repository.dart';
 import '../../quiz/screens/question_answer_screen.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// ランダムクイズ：科目と問題数を選んで、全部の問題からランダムに出す。
 /// 復習画面の「解き直す」から来たとき（questionIds あり）は、その問題をすぐ出す。
@@ -47,7 +48,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
         final retry = await repository.fetchQuestionsByIds(retryIds);
         if (!mounted) return;
         setState(() => _loading = false);
-        await openQuiz(context, ref, title: '間違えた問題の解き直し', questions: retry);
+        await openQuiz(context, ref, title: tr('間違えた問題の解き直し'), questions: retry);
         if (mounted && context.canPop()) context.pop();
         return;
       }
@@ -74,7 +75,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     await openQuiz(
       context,
       ref,
-      title: 'ランダムクイズ',
+      title: tr('ランダムクイズ'),
       questions: count == null ? picked : picked.take(count).toList(),
     );
   }
@@ -84,7 +85,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        title: Text(widget.questionIds == null ? 'ランダムクイズ' : '間違えた問題の解き直し'),
+        title: Text(widget.questionIds == null ? tr('ランダムクイズ') : tr('間違えた問題の解き直し')),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black87,
         elevation: 0,
@@ -96,14 +97,14 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text('問題を読み込めませんでした。'),
+                      Text(tr('問題を読み込めませんでした。')),
                       const SizedBox(height: 12),
-                      OutlinedButton(onPressed: _load, child: const Text('再読み込み')),
+                      OutlinedButton(onPressed: _load, child: Text(tr('再読み込み'))),
                     ],
                   ),
                 )
               : widget.questionIds != null
-                  ? const Center(child: Text('解き直しが終わりました'))
+                  ? Center(child: Text(tr('解き直しが終わりました')))
                   : _setup(),
     );
   }
@@ -116,32 +117,32 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Text('全部の過去問からランダムに出題します。', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+            Text(tr('全部の過去問からランダムに出題します。'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             const SizedBox(height: 24),
-            const Text('科目', style: TextStyle(fontWeight: FontWeight.w800)),
+            Text(tr('科目'), style: TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
             SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(value: 'すべて', label: Text('すべて')),
-                ButtonSegment(value: '科目A', label: Text('科目A')),
-                ButtonSegment(value: '科目B', label: Text('科目B')),
+              segments: [
+                ButtonSegment(value: 'すべて', label: Text(tr('すべて'))),
+                ButtonSegment(value: '科目A', label: Text(tr('科目A'))),
+                ButtonSegment(value: '科目B', label: Text(tr('科目B'))),
               ],
               selected: {_subject},
               onSelectionChanged: (s) => setState(() => _subject = s.first),
             ),
             const SizedBox(height: 20),
-            const Text('問題数', style: TextStyle(fontWeight: FontWeight.w800)),
+            Text(tr('問題数'), style: TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
             SegmentedButton<int?>(
               segments: [
-                for (final c in _counts) ButtonSegment(value: c, label: Text('$c問')),
-                const ButtonSegment(value: null, label: Text('全問')),
+                for (final c in _counts) ButtonSegment(value: c, label: Text(tr('{n}問', {'n': c}))),
+                ButtonSegment(value: null, label: Text(tr('全問'))),
               ],
               selected: {_count},
               onSelectionChanged: (s) => setState(() => _count = s.first),
             ),
             const SizedBox(height: 16),
-            Text('出題できる問題：$pool問', style: const TextStyle(color: AppColors.textMuted)),
+            Text(tr('出題できる問題：{n}問', {'n': pool}), style: const TextStyle(color: AppColors.textMuted)),
             const SizedBox(height: 32),
             FilledButton(
               style: FilledButton.styleFrom(
@@ -150,7 +151,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               ),
               onPressed: pool == 0 ? null : _start,
-              child: const Text('スタート', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+              child: Text(tr('スタート'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
             ),
           ],
         ),

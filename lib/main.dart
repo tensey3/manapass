@@ -22,9 +22,9 @@ Future<void> main() async {
 
     debugPrint('【確認4】Firebase初期化完了');
 
-    debugPrint('【確認5】日本語の日付設定開始');
-    await initializeDateFormatting('ja');
-    debugPrint('【確認6】日本語の日付設定完了');
+    debugPrint('【確認5】日付の表示設定開始');
+    await initializeDateFormatting(); // 全部の言語の日付の書き方を読み込む
+    debugPrint('【確認6】日付の表示設定完了');
 
     debugPrint('【確認7】runApp開始');
 

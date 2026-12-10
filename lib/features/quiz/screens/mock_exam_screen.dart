@@ -10,6 +10,7 @@ import '../widgets/furigana_toggle_button.dart';
 import '../widgets/option_button.dart';
 import '../widgets/question_body.dart';
 import 'quiz_result_screen.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 模擬試験：時間内に全部答えて、最後にまとめて答え合わせ。
 /// 途中では正解を出さない。時間切れになったら自動で提出する。
@@ -75,11 +76,11 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('提出しますか？'),
-        content: Text(unanswered > 0 ? 'まだ答えていない問題が$unanswered問あります。答えていない問題は不正解になります。' : '答え合わせをします。'),
+        title: Text(tr('提出しますか？')),
+        content: Text(unanswered > 0 ? tr('まだ答えていない問題が{n}問あります。答えていない問題は不正解になります。', {'n': unanswered}) : tr('答え合わせをします。')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('戻る')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('提出する')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('戻る'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('提出する'))),
         ],
       ),
     );
@@ -106,7 +107,7 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
     if (!mounted) return;
     if (failed) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('解答を記録できなかった問題があります（進捗には反映されません）')),
+        SnackBar(content: Text(tr('解答を記録できなかった問題があります（進捗には反映されません）'))),
       );
     }
     Navigator.of(context).pushReplacement(
@@ -127,11 +128,11 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('模擬試験をやめますか？'),
-        content: const Text('ここまでの解答は記録されません。'),
+        title: Text(tr('模擬試験をやめますか？')),
+        content: Text(tr('ここまでの解答は記録されません。')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('続ける')),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('やめる')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('続ける'))),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('やめる'))),
         ],
       ),
     );
@@ -148,7 +149,7 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('問題一覧（答えた問題 ${_answers.length}/$_total）', style: const TextStyle(fontWeight: FontWeight.w800)),
+              Text(tr('問題一覧（答えた問題 {done}/{total}）', {'done': _answers.length, 'total': _total}), style: const TextStyle(fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
@@ -201,7 +202,7 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
                   children: [
                     IconButton(
                       onPressed: _confirmQuit,
-                      tooltip: 'やめる',
+                      tooltip: tr('やめる'),
                       icon: const Icon(Icons.close_rounded, color: AppColors.textMuted, size: 28),
                     ),
                     Expanded(
@@ -218,7 +219,7 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
                         )),
                     const SizedBox(width: 8),
                     const FuriganaToggleButton(),
-                    TextButton(onPressed: _openList, child: const Text('一覧')),
+                    TextButton(onPressed: _openList, child: Text(tr('一覧'))),
                   ],
                 ),
               ),
@@ -252,20 +253,20 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
                   children: [
                     OutlinedButton(
                       onPressed: _index == 0 ? null : () => _go(_index - 1),
-                      child: const Text('前へ'),
+                      child: Text(tr('前へ')),
                     ),
                     const Spacer(),
                     if (_index < _total - 1)
                       FilledButton(
                         style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
                         onPressed: () => _go(_index + 1),
-                        child: const Text('次へ'),
+                        child: Text(tr('次へ')),
                       )
                     else
                       FilledButton(
                         style: FilledButton.styleFrom(backgroundColor: AppColors.success),
                         onPressed: _confirmSubmit,
-                        child: const Text('提出する'),
+                        child: Text(tr('提出する')),
                       ),
                   ],
                 ),

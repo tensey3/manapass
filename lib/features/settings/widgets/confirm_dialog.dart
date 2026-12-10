@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// はい / いいえ の確認。[ok] を押したら true を返す。
 /// [danger] は元に戻せない操作用（ボタンが赤くなる）。
@@ -24,8 +25,8 @@ Future<bool> showConfirmDialog(
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text(
-            'キャンセル',
+          child: Text(
+            tr('キャンセル'),
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: SettingsStyle.muted),
           ),
         ),

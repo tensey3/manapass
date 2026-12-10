@@ -11,6 +11,7 @@ import '../vocab_routes.dart';
 import '../widgets/vocab_page.dart';
 import '../widgets/word_search_field.dart';
 import '../widgets/word_tile.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// [query] に合う単語か（単語・読み・英語の意味で探す）。
 bool wordMatches(Word w, String query) {
@@ -54,15 +55,15 @@ class _WordbookScreenState extends ConsumerState<WordbookScreen> {
         );
 
     return ref.watch(savedWordsProvider).when(
-          loading: () => const VocabPage(
-            title: '単語帳',
+          loading: () => VocabPage(
+            title: tr('単語帳'),
             showBack: false,
             children: [Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()))],
           ),
-          error: (error, stackTrace) => const VocabPage(
-            title: '単語帳',
+          error: (error, stackTrace) => VocabPage(
+            title: tr('単語帳'),
             showBack: false,
-            children: [Padding(padding: EdgeInsets.all(40), child: Center(child: Text('読み込みに失敗しました')))],
+            children: [Padding(padding: EdgeInsets.all(40), child: Center(child: Text(tr('読み込みに失敗しました'))))],
           ),
           data: (all) {
             final searching = _query.trim().isNotEmpty;
@@ -75,12 +76,12 @@ class _WordbookScreenState extends ConsumerState<WordbookScreen> {
                 : const <Word>[];
 
             return VocabPage(
-              title: '単語帳',
-              trailing: '${all.length}語',
+              title: tr('単語帳'),
+              trailing: tr('{n}語', {'n': all.length}),
               showBack: false,
               children: [
                 VocabFilledButton(
-                  label: '復習する',
+                  label: tr('復習する'),
                   icon: Icons.style_rounded,
                   onPressed: all.isEmpty ? null : () => context.push(VocabRoutes.review),
                 ),
@@ -90,10 +91,10 @@ class _WordbookScreenState extends ConsumerState<WordbookScreen> {
                 if (all.isEmpty && !searching)
                   const _EmptyState()
                 else if (saved.isEmpty && fromGlossary.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(top: 24),
                     child: Text(
-                      '見つかりません',
+                      tr('見つかりません'),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                     ),
@@ -102,8 +103,8 @@ class _WordbookScreenState extends ConsumerState<WordbookScreen> {
                   for (final w in saved) tile(w),
                   if (fromGlossary.isNotEmpty) ...[
                     const SizedBox(height: 10),
-                    const Text(
-                      '辞書から（押すと単語帳に追加できます）',
+                    Text(
+                      tr('辞書から（押すと単語帳に追加できます）'),
                       style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: VocabStyle.muted),
                     ),
                     const SizedBox(height: 10),
@@ -122,16 +123,16 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.only(top: 40),
       child: Column(
         children: [
           Icon(Icons.bookmark_border_rounded, size: 56, color: VocabStyle.muted),
           SizedBox(height: 12),
-          Text('まだ単語がありません', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+          Text(tr('まだ単語がありません'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
           SizedBox(height: 4),
           Text(
-            '上で検索して、用語集の単語を追加できます',
+            tr('上で検索して、用語集の単語を追加できます'),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: VocabStyle.muted),
           ),

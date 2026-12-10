@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../data/legal_text.dart';
 import '../widgets/settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 enum LegalDoc { terms, privacy }
 
@@ -15,19 +16,23 @@ class LegalScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (title, sections) = switch (doc) {
-      LegalDoc.terms => ('利用規約', termsJa),
-      LegalDoc.privacy => ('プライバシーポリシー', privacyJa),
+      LegalDoc.terms => (tr('利用規約'), termsJa),
+      LegalDoc.privacy => (tr('プライバシーポリシー'), privacyJa),
     };
 
     return SettingsPage(
       title: title,
       children: [
         Text(
-          '最終更新日：${DateFormat.yMMMEd('ja').format(legalLastUpdated)}',
+          tr('最終更新日：{date}', {'date': DateFormat.yMMMEd(dateLocale).format(legalLastUpdated)}),
           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
         ),
         const SizedBox(height: 12),
-        const NoteBox('下書き：公開前に、チームと先生が内容を確認します。', icon: Icons.edit_note_rounded),
+        NoteBox(tr('下書き：公開前に、チームと先生が内容を確認します。'), icon: Icons.edit_note_rounded),
+        if (appLanguage != 'ja') ...[
+          const SizedBox(height: 8),
+          NoteBox(tr('この文書は日本語だけです。'), icon: Icons.translate_rounded),
+        ],
         const SizedBox(height: 18),
         SettingsCard(
           child: Column(

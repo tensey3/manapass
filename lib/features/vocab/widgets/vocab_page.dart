@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 単語帳で使う色と角の丸さ。
 abstract final class VocabStyle {
@@ -61,7 +62,7 @@ class VocabPage extends StatelessWidget {
                     if (showBack) ...[
                       IconButton(
                         onPressed: () => vocabBack(context),
-                        tooltip: '戻る',
+                        tooltip: tr('戻る'),
                         icon: const Icon(Icons.arrow_back_rounded, color: VocabStyle.ink),
                       ),
                       const SizedBox(width: 4),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'vocab_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 単語帳の検索ボックス（単語・読み・英語の意味で探せる）。
 class WordSearchField extends StatelessWidget {
@@ -16,7 +17,7 @@ class WordSearchField extends StatelessWidget {
       onChanged: onChanged,
       style: const TextStyle(fontSize: 16),
       decoration: InputDecoration(
-        hintText: '検索',
+        hintText: tr('検索'),
         hintStyle: const TextStyle(fontSize: 16, color: VocabStyle.muted),
         prefixIcon: const Icon(Icons.search_rounded, color: VocabStyle.muted),
         filled: true,

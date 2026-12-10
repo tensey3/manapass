@@ -9,6 +9,7 @@ import '../widgets/mock_history_tile.dart';
 import '../widgets/progress_surface.dart';
 import '../widgets/stat_tile.dart';
 import '../widgets/weekly_time_chart.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 進捗：全体の数字、今週の学習時間、分野別の正答率、模擬試験の記録。
 /// 数字はすべて、Firestore に保存された解答記録から計算する。
@@ -34,7 +35,7 @@ class ProgressScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('進捗', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                    Text(tr('進捗'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 20),
                     ...progress.when(
                       // 読み込み直している間は、前の数字を出したままにする
@@ -44,16 +45,16 @@ class ProgressScreen extends ConsumerWidget {
                       ],
                       error: (error, stackTrace) => [
                         _Message(
-                          text: '進捗を読み込めませんでした。インターネット接続を確認してください。',
-                          buttonLabel: '再読み込み',
+                          text: tr('進捗を読み込めませんでした。インターネット接続を確認してください。'),
+                          buttonLabel: tr('再読み込み'),
                           onPressed: () => ref.invalidate(progressProvider),
                         ),
                       ],
                       data: (state) => state == null
                           ? [
                               _Message(
-                                text: 'ログインすると、進捗が表示されます。',
-                                buttonLabel: 'ログイン',
+                                text: tr('ログインすると、進捗が表示されます。'),
+                                buttonLabel: tr('ログイン'),
                                 onPressed: () => context.go(Routes.signIn),
                               ),
                             ]
@@ -74,30 +75,30 @@ class ProgressScreen extends ConsumerWidget {
     return [
       if (state.questionsDone == 0) ...[
         _Message(
-          text: 'まだ問題を解いていません。ランダム出題で問題を解くと、ここに記録が表示されます。',
-          buttonLabel: 'ランダム出題へ',
+          text: tr('まだ問題を解いていません。ランダム出題で問題を解くと、ここに記録が表示されます。'),
+          buttonLabel: tr('ランダム出題へ'),
           onPressed: () => context.push(Routes.randomQuiz),
         ),
         const SizedBox(height: 20),
       ],
       SummaryCards(state: state),
       const SizedBox(height: 26),
-      const SectionTitle('今週の学習時間'),
+      SectionTitle(tr('今週の学習時間')),
       const SizedBox(height: 12),
       Surface(
         child: minutes == null
-            ? const Text(
-                '学習時間はまだ記録されていません',
+            ? Text(
+                tr('学習時間はまだ記録されていません'),
                 style: TextStyle(fontSize: 13, color: ProgressStyle.muted),
               )
             : WeeklyTimeChart(minutes: minutes, todayIndex: state.todayIndex),
       ),
       const SizedBox(height: 26),
-      const SectionTitle('分野別の正答率'),
+      SectionTitle(tr('分野別の正答率')),
       const SizedBox(height: 12),
       CategoryAccuracyList(subjects: state.subjects),
       const SizedBox(height: 26),
-      const SectionTitle('模擬試験の記録'),
+      SectionTitle(tr('模擬試験の記録')),
       const SizedBox(height: 12),
       MockHistoryList(results: state.mockResults),
       const SizedBox(height: 16),

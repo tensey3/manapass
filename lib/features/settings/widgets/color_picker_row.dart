@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/theme_options.dart';
 import 'settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// テーマカラーの丸を並べたもの。選ぶとチェックが付く。
 class ColorPickerRow extends StatelessWidget {
@@ -40,7 +41,7 @@ class _ColorDot extends StatelessWidget {
     return Semantics(
       selected: selected,
       button: true,
-      label: preset.name,
+      label: tr(preset.name),
       child: GestureDetector(
         onTap: onTap,
         child: SizedBox(
@@ -73,7 +74,7 @@ class _ColorDot extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                preset.name,
+                tr(preset.name),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w900,

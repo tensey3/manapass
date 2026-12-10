@@ -5,6 +5,7 @@ import '../providers/review_data_source.dart';
 import '../widgets/retry_all_button.dart';
 import '../widgets/weak_area_card.dart';
 import '../widgets/wrong_question_tile.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 復習画面（左サイドバーは app/shell 側。ここは中身だけ）。画面ID: review
 ///
@@ -61,12 +62,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  '読み込みに失敗しました\n${_c.error}',
+                  '${tr('読み込みに失敗しました')}\n${_c.error}',
                   textAlign: TextAlign.center,
                 ),
                 TextButton(
                   onPressed: _c.load,
-                  child: const Text('再読み込み'),
+                  child: Text(tr('再読み込み')),
                 ),
               ],
             ),
@@ -96,13 +97,13 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Text(
-                    '復習',
+                    tr('復習'),
                     style: t.headlineMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(width: 10),
                   Text(
-                    '${d.wrong.length}問',
+                    tr('{n}問', {'n': d.wrong.length}),
                     style: t.bodyMedium
                         ?.copyWith(color: Colors.grey.shade600),
                   ),
@@ -120,14 +121,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
               ),
               const SizedBox(height: 24),
               if (d.wrong.isEmpty && weakAreas.isEmpty)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 80),
-                  child: Center(child: Text('復習する問題はありません 🎉')),
+                  child: Center(child: Text(tr('復習する問題はありません 🎉'))),
                 ),
               // No.11〜20 苦手分野
               if (weakAreas.isNotEmpty) ...[
                 Text(
-                  '苦手分野',
+                  tr('苦手分野'),
                   style: t.titleSmall
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
@@ -148,14 +149,14 @@ class _ReviewScreenState extends State<ReviewScreen> {
                 Row(
                   children: [
                     Text(
-                      '間違えた問題',
+                      tr('間違えた問題'),
                       style: t.titleSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const Spacer(),
                     if (_filter != null)
                       InputChip(
-                        label: Text('$_filter で絞り込み中'),
+                        label: Text(tr('{area} で絞り込み中', {'area': trData(_filter!)})),
                         onDeleted: () => setState(() => _filter = null),
                       ),
                   ],
@@ -166,7 +167,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Center(
                       child: Text(
-                        'この分野の間違えた問題はありません',
+                        tr('この分野の間違えた問題はありません'),
                         style: t.bodyMedium
                             ?.copyWith(color: Colors.grey.shade600),
                       ),

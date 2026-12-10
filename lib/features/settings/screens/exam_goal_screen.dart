@@ -8,6 +8,7 @@ import '../providers/exam_goal_controller.dart';
 import '../widgets/date_change_button.dart';
 import '../widgets/goal_stepper.dart';
 import '../widgets/settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 試験日と1日の目標。試験日から逆算して、
 /// 残りの日数 × 1日の目標 = 試験日までに解ける問題数 を表示する。
@@ -18,8 +19,8 @@ class ExamGoalScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ref.watch(examGoalProvider).when(
-          loading: () => SettingsPage(title: '試験日と目標', children: [settingsLoading()]),
-          error: (error, stackTrace) => SettingsPage(title: '試験日と目標', children: [settingsError()]),
+          loading: () => SettingsPage(title: tr('試験日と目標'), children: [settingsLoading()]),
+          error: (error, stackTrace) => SettingsPage(title: tr('試験日と目標'), children: [settingsError()]),
           data: (goal) => _ExamGoalForm(initial: goal),
         );
   }
@@ -46,7 +47,7 @@ class _ExamGoalFormState extends ConsumerState<_ExamGoalForm> {
       initialDate: _date.isBefore(now) ? now : _date,
       firstDate: now,
       lastDate: DateTime(now.year + 2, 12, 31),
-      helpText: '試験日を選ぶ',
+      helpText: tr('試験日を選ぶ'),
     );
     if (picked != null) setState(() => _date = picked);
   }
@@ -56,7 +57,7 @@ class _ExamGoalFormState extends ConsumerState<_ExamGoalForm> {
     setState(() => _saving = true);
     await saveExamGoal(ref, ExamGoal(examDate: _date, dailyTarget: _goal));
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('保存しました')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('保存しました'))));
     if (context.canPop()) context.pop();
   }
 
@@ -64,12 +65,12 @@ class _ExamGoalFormState extends ConsumerState<_ExamGoalForm> {
   Widget build(BuildContext context) {
     final days = _daysUntil(_date);
     return SettingsPage(
-      title: '試験日と目標',
+      title: tr('試験日と目標'),
       children: [
-        const SectionLabel('試験日'),
+        SectionLabel(tr('試験日')),
         DateChangeButton(date: _date, daysLeft: days, onTap: _pickDate),
         const SizedBox(height: 26),
-        const SectionLabel('1日の目標'),
+        SectionLabel(tr('1日の目標')),
         GoalStepper(value: _goal, onChanged: (v) => setState(() => _goal = v)),
         const SizedBox(height: 14),
         Container(
@@ -84,7 +85,7 @@ class _ExamGoalFormState extends ConsumerState<_ExamGoalForm> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'このペースで、試験日までに約${days * _goal}問',
+                  tr('このペースで、試験日までに約{n}問', {'n': days * _goal}),
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: SettingsStyle.primaryText),
                 ),
               ),
@@ -92,7 +93,7 @@ class _ExamGoalFormState extends ConsumerState<_ExamGoalForm> {
           ),
         ),
         const SizedBox(height: 30),
-        Center(child: PrimaryButton(label: '保存する', onPressed: _save, width: double.infinity)),
+        Center(child: PrimaryButton(label: tr('保存する'), onPressed: _save, width: double.infinity)),
       ],
     );
   }

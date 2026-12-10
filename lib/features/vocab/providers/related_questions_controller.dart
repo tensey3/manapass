@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/question.dart';
 import '../../../data/repositories/question_repository.dart';
 import '../../auth/providers/auth_controller.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// Firestore の問題すべて。単語の「出てくる問題」を探すのに使う。
 /// 一度読み込んだら使い回す（ログインする人が変わったら読み込み直す）。
@@ -36,9 +37,9 @@ String questionSourceLabel(Question q) {
   final number = RegExp(r'q(\d+)$').firstMatch('${q.id}')?.group(1);
   final topic = q.topic.trim();
   return [
-    if (q.year != null) '${q.year}年度',
-    if (q.subject.trim().isNotEmpty) q.subject.trim(),
-    if (number != null) '問${int.parse(number)}',
+    if (q.year != null) tr('{y}年度', {'y': q.year}),
+    if (q.subject.trim().isNotEmpty) trData(q.subject.trim()),
+    if (number != null) tr('問{n}', {'n': int.parse(number)}),
     if (topic.isNotEmpty && topic != q.subject.trim()) topic,
-  ].join('・');
+  ].join(appLanguage == 'ja' ? '・' : ' · ');
 }

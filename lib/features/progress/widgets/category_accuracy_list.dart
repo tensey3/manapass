@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../providers/progress_controller.dart';
 import 'progress_surface.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 分野別の正答率。バーの色は正答率で変わる（緑・オレンジ・赤）。
 class CategoryAccuracyList extends StatelessWidget {
@@ -40,7 +41,7 @@ class _SubjectRow extends StatelessWidget {
         ),
         Expanded(
           child: percent == null
-              ? const Text('まだ解いていません', style: TextStyle(fontSize: 11, color: ProgressStyle.muted))
+              ? Text(tr('まだ解いていません'), style: TextStyle(fontSize: 11, color: ProgressStyle.muted))
               : ClipRRect(
                   borderRadius: BorderRadius.circular(6),
                   child: LinearProgressIndicator(

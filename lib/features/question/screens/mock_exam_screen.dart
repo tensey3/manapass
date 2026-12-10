@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/question_repository.dart';
 import '../../quiz/screens/mock_exam_screen.dart';
 import '../../quiz/screens/question_answer_screen.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 模擬試験の設定（科目を選んで開始）。
 /// 本番の時間配分に合わせる：科目A は 60問90分（1問1.5分）、科目B は 20問100分（1問5分）。
@@ -38,7 +39,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
       await Navigator.of(context, rootNavigator: true).push(
         MaterialPageRoute<void>(
           builder: (_) => MockExamSessionScreen(
-            title: '模擬試験 $subject',
+            title: tr('模擬試験 {subject}', {'subject': trData(subject)}),
             questions: questions,
             timeLimit: Duration(minutes: isSubjectA ? _minutesA : _minutesB),
           ),
@@ -57,7 +58,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        title: const Text('模擬試験'),
+        title: Text(tr('模擬試験')),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black87,
         elevation: 0,
@@ -91,7 +92,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                               : [],
                         ),
                         child: Text(
-                          '科目A',
+                          tr('科目A'),
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -115,7 +116,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                               : [],
                         ),
                         child: Text(
-                          '科目B',
+                          tr('科目B'),
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
@@ -142,23 +143,23 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                   // 問題数
                   _buildInfoTile(
                     icon: Icons.list_alt,
-                    title: '問題数',
-                    subtitle: isSubjectA ? '本番は60問・90分' : '本番は20問・100分',
-                    trailing: isSubjectA ? '$_countA問' : '$_countB問',
+                    title: tr('問題数'),
+                    subtitle: isSubjectA ? tr('本番は60問・90分') : tr('本番は20問・100分'),
+                    trailing: tr('{n}問', {'n': isSubjectA ? _countA : _countB}),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   // 制限時間
                   _buildInfoTile(
                     icon: Icons.timer_outlined,
-                    title: '制限時間',
+                    title: tr('制限時間'),
                     subtitle: '',
-                    trailing: isSubjectA ? '$_minutesA分' : '$_minutesB分',
+                    trailing: tr('{m}分', {'m': isSubjectA ? _minutesA : _minutesB}),
                   ),
                   const Divider(height: 1, indent: 16, endIndent: 16),
                   // 合格の目安
                   _buildInfoTile(
                     icon: Icons.flag_outlined,
-                    title: '合格の目安',
+                    title: tr('合格の目安'),
                     subtitle: '',
                     trailing: '60%',
                   ),
@@ -170,9 +171,9 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
             const SizedBox(height: 8),
 
             // 注意事項のテキスト
-            const Center(
+            Center(
               child: Text(
-                '答えは最後にまとめて表示されます',
+                tr('答えは最後にまとめて表示されます'),
                 style: TextStyle(color: Colors.grey, fontSize: 12),
               ),
             ),
@@ -194,11 +195,11 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                 onPressed: _starting ? null : () => _start(isSubjectA),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: const [
+                  children: [
                     Icon(Icons.play_arrow, size: 20),
                     SizedBox(width: 4),
                     Text(
-                      '開始する',
+                      tr('開始する'),
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ],

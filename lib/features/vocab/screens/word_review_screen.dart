@@ -6,6 +6,7 @@ import '../providers/vocab_detail_controller.dart';
 import '../providers/wordbook_controller.dart';
 import '../widgets/vocab_page.dart';
 import '../widgets/word_label_chip.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 単語帳の単語のカード。カードを押すと意味が見える。
 /// そのあと「まだ」か「覚えた」を選ぶ。最後に覚えた数を表示する。
@@ -18,9 +19,9 @@ class WordReviewScreen extends ConsumerWidget {
     final showReading = ref.watch(vocabSettingsProvider.select((s) => s.furigana));
     return ref.watch(savedWordsProvider).when(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, stackTrace) => const Center(child: Text('読み込みに失敗しました')),
+          error: (error, stackTrace) => Center(child: Text(tr('読み込みに失敗しました'))),
           data: (words) => words.isEmpty
-              ? const Center(child: Text('まだ単語がありません'))
+              ? Center(child: Text(tr('まだ単語がありません')))
               // 始めたときの単語で最後まで進める（途中で単語帳が変わっても変えない）
               : _Review(words: words, showReading: showReading),
         );
@@ -70,7 +71,7 @@ class _ReviewState extends State<_Review> {
             children: [
               IconButton(
                 onPressed: () => vocabBack(context),
-                tooltip: '閉じる',
+                tooltip: tr('閉じる'),
                 icon: const Icon(Icons.close_rounded, color: VocabStyle.muted, size: 28),
               ),
               Expanded(
@@ -109,7 +110,7 @@ class _ReviewState extends State<_Review> {
               Expanded(
                 child: Semantics(
                   button: true,
-                  label: 'カードをめくる',
+                  label: tr('カードをめくる'),
                   child: GestureDetector(
                     onTap: () => setState(() => _flipped = !_flipped),
                     child: AnimatedSwitcher(
@@ -136,11 +137,11 @@ class _ReviewState extends State<_Review> {
               if (_flipped)
                 Row(
                   children: [
-                    Expanded(child: VocabOutlinedButton(label: 'まだ', onPressed: () => _answer(known: false))),
+                    Expanded(child: VocabOutlinedButton(label: tr('まだ'), onPressed: () => _answer(known: false))),
                     const SizedBox(width: 12),
                     Expanded(
                       child: VocabFilledButton(
-                        label: '覚えた',
+                        label: tr('覚えた'),
                         color: VocabStyle.correct,
                         onPressed: () => _answer(known: true),
                       ),
@@ -148,7 +149,7 @@ class _ReviewState extends State<_Review> {
                   ],
                 )
               else
-                VocabFilledButton(label: '答えを見る', onPressed: () => setState(() => _flipped = true)),
+                VocabFilledButton(label: tr('答えを見る'), onPressed: () => setState(() => _flipped = true)),
             ],
           ),
         ),
@@ -166,10 +167,10 @@ class _ReviewState extends State<_Review> {
             style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w900, height: 1.3),
           ),
         ),
-        const Align(
+        Align(
           alignment: Alignment.bottomCenter,
           child: Text(
-            'タップしてめくる',
+            tr('タップしてめくる'),
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: VocabStyle.muted),
           ),
         ),
@@ -247,15 +248,15 @@ class _ReviewState extends State<_Review> {
                 ),
               ),
               const SizedBox(height: 18),
-              const Text('おつかれさま！', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
+              Text(tr('おつかれさま！'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
               Text(
-                '覚えた単語 $_known語',
+                tr('覚えた単語 {n}語', {'n': _known}),
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: VocabStyle.muted),
               ),
               const SizedBox(height: 28),
-              VocabFilledButton(label: 'もどる', onPressed: () => vocabBack(context)),
+              VocabFilledButton(label: tr('もどる'), onPressed: () => vocabBack(context)),
               const SizedBox(height: 12),
-              VocabOutlinedButton(label: 'もう一度', onPressed: _restart),
+              VocabOutlinedButton(label: tr('もう一度'), onPressed: _restart),
             ],
           ),
         ),

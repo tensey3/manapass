@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/vocab_data.dart';
 import 'vocab_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 意味をどこから持ってきたかを表示する（どのくらい信用できるか分かるように）。
 class WordLabelChip extends StatelessWidget {
@@ -12,9 +13,9 @@ class WordLabelChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (text, color, textColor, icon) = switch (label) {
-      WordLabel.checked => ('確認済み', VocabStyle.correct, VocabStyle.correctText, Icons.verified_rounded),
-      WordLabel.general => ('一般的な意味', VocabStyle.primary, VocabStyle.primaryText, Icons.info_rounded),
-      WordLabel.auto => ('自動翻訳・誤りの可能性あり', VocabStyle.warning, VocabStyle.warningText, Icons.translate_rounded),
+      WordLabel.checked => (tr('確認済み'), VocabStyle.correct, VocabStyle.correctText, Icons.verified_rounded),
+      WordLabel.general => (tr('一般的な意味'), VocabStyle.primary, VocabStyle.primaryText, Icons.info_rounded),
+      WordLabel.auto => (tr('自動翻訳・誤りの可能性あり'), VocabStyle.warning, VocabStyle.warningText, Icons.translate_rounded),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),

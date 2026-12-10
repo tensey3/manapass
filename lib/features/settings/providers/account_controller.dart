@@ -7,6 +7,7 @@ import '../../auth/providers/auth_controller.dart';
 import '../../home/providers/home_controller.dart';
 import '../../vocab/providers/wordbook_controller.dart';
 import 'exam_goal_controller.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// アカウント画面に表示する、ログイン中のユーザーの情報。
 class AccountInfo {
@@ -56,7 +57,7 @@ Future<void> signOut(WidgetRef ref) async {
 /// 4. Firebase のアカウントを消す
 Future<String?> deleteAccount(WidgetRef ref, {required String password}) async {
   final user = ref.read(firebaseAuthProvider).currentUser;
-  if (user == null) return 'ログインしていません';
+  if (user == null) return tr('ログインしていません');
 
   try {
     final email = user.email;
@@ -70,7 +71,7 @@ Future<String?> deleteAccount(WidgetRef ref, {required String password}) async {
   } on FirebaseAuthException catch (e) {
     return _authErrorMessage(e.code);
   } on FirebaseException catch (e) {
-    return e.code == 'unavailable' ? '通信できませんでした。インターネット接続を確認してください' : '削除できませんでした（${e.code}）';
+    return e.code == 'unavailable' ? tr('通信できませんでした。インターネット接続を確認してください') : tr('削除できませんでした（{code}）', {'code': e.code});
   }
 
   _forgetLocalState(ref);
@@ -110,11 +111,11 @@ void _forgetLocalState(WidgetRef ref) {
 }
 
 String _authErrorMessage(String code) => switch (code) {
-      'wrong-password' || 'invalid-credential' || 'invalid-login-credentials' => 'パスワードが違います',
-      'missing-password' => 'パスワードを入力してください',
-      'too-many-requests' => '試した回数が多すぎます。しばらくしてから、もう一度お試しください',
-      'network-request-failed' => '通信できませんでした。インターネット接続を確認してください',
-      'requires-recent-login' => '安全のため、一度ログアウトして、もう一度ログインしてから削除してください',
-      'user-mismatch' || 'user-not-found' => 'アカウントが見つかりません。もう一度ログインしてください',
-      _ => '削除できませんでした（$code）',
+      'wrong-password' || 'invalid-credential' || 'invalid-login-credentials' => tr('パスワードが違います'),
+      'missing-password' => tr('パスワードを入力してください'),
+      'too-many-requests' => tr('試した回数が多すぎます。しばらくしてから、もう一度お試しください'),
+      'network-request-failed' => tr('通信できませんでした。インターネット接続を確認してください'),
+      'requires-recent-login' => tr('安全のため、一度ログアウトして、もう一度ログインしてから削除してください'),
+      'user-mismatch' || 'user-not-found' => tr('アカウントが見つかりません。もう一度ログインしてください'),
+      _ => tr('削除できませんでした（{code}）', {'code': code}),
     };

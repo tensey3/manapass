@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../router/routes.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 class _NavItem {
   const _NavItem(this.label, this.icon, this.route);
@@ -111,7 +112,7 @@ class _MenuTile extends StatelessWidget {
                 Icon(item.icon, size: 22, color: color),
                 const SizedBox(width: 12),
                 Text(
-                  item.label,
+                  tr(item.label),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: color,
                         fontWeight: FontWeight.w800,

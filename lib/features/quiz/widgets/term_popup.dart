@@ -8,6 +8,7 @@ import '../../vocab/providers/vocab_detail_controller.dart';
 import '../../vocab/providers/wordbook_controller.dart';
 import '../../vocab/widgets/word_label_chip.dart';
 import '../../vocab/widgets/wordbook_toggle_button.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 問題の中の単語を押したときに出る、読みと意味。単語帳に追加できる。
 Future<void> showTermPopup(BuildContext context, String word) {
@@ -81,7 +82,7 @@ class _TermPopupState extends ConsumerState<TermPopup> {
                 child: TextButton.icon(
                   onPressed: () => setState(() => _showEnglish = true),
                   icon: const Icon(Icons.visibility_outlined),
-                  label: const Text('英語の意味を見る'),
+                  label: Text(tr('英語の意味を見る')),
                 ),
               )
             else

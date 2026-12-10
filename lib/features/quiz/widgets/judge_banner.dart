@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 解答したあと、画面の下に出る「正解！ / 不正解」と「次へ」。
 class JudgeBanner extends StatelessWidget {
@@ -48,10 +49,10 @@ class JudgeBanner extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(correct ? '正解！' : '不正解',
+                      Text(correct ? tr('正解！') : tr('不正解'),
                           style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: color)),
                       if (!correct)
-                        Text('正解は $answerLabel', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color)),
+                        Text(tr('正解は {a}', {'a': answerLabel}), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: color)),
                     ],
                   ),
                 ),

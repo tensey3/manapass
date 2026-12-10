@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import 'settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 試験日のカード。押すと日付を選べる。
 class DateChangeButton extends StatelessWidget {
@@ -31,18 +32,18 @@ class DateChangeButton extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        DateFormat.yMMMEd('ja').format(date),
+                        DateFormat.yMMMEd(dateLocale).format(date),
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900),
                       ),
                       Text(
-                        'あと$daysLeft日',
+                        tr('あと{n}日', {'n': daysLeft}),
                         style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
                       ),
                     ],
                   ),
                 ),
                 Text(
-                  '変更',
+                  tr('変更'),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: SettingsStyle.primaryText),
                 ),
               ],

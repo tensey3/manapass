@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 1日の目標：－ 数字 ＋ で [step] ずつ変える。
 class GoalStepper extends StatelessWidget {
@@ -26,7 +27,7 @@ class GoalStepper extends StatelessWidget {
         children: [
           _RoundButton(
             icon: Icons.remove_rounded,
-            tooltip: '減らす',
+            tooltip: tr('減らす'),
             onTap: value - step >= min ? () => onChanged(value - step) : null,
           ),
           Expanded(
@@ -36,14 +37,14 @@ class GoalStepper extends StatelessWidget {
                   text: '$value',
                   style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, color: SettingsStyle.primary),
                 ),
-                const TextSpan(text: ' 問', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+                TextSpan(text: tr(' 問'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
               ]),
               textAlign: TextAlign.center,
             ),
           ),
           _RoundButton(
             icon: Icons.add_rounded,
-            tooltip: '増やす',
+            tooltip: tr('増やす'),
             onTap: value + step <= max ? () => onChanged(value + step) : null,
           ),
         ],

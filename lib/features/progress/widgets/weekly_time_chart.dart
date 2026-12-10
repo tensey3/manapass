@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'progress_surface.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 今週の学習時間の棒グラフ（月〜日）。
 /// 今日の棒は濃い色で、上に時間を表示する。どの棒もマウスを乗せる / 長押しで時間が見える。
@@ -11,7 +12,12 @@ class WeeklyTimeChart extends StatelessWidget {
   final List<int?> minutes; // 月〜日。null = まだ来ていない日
   final int todayIndex; // 0 = 月曜日
 
-  static const _days = ['月', '火', '水', '木', '金', '土', '日'];
+  // 月〜日の短い名前。言語を足したら、ここにも足す
+  static const _dayNames = {
+    'ja': ['月', '火', '水', '木', '金', '土', '日'],
+    'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  };
+  static List<String> get _days => _dayNames[appLanguage] ?? _dayNames['ja']!;
   static const _barArea = 150.0; // 一番長い棒の高さ
 
   @override
@@ -56,7 +62,7 @@ class WeeklyTimeChart extends StatelessWidget {
     if (value == null) return const SizedBox.shrink();
     final isToday = i == todayIndex;
     return Tooltip(
-      message: '${_days[i]}曜日：${formatMinutes(value)}',
+      message: tr('{day}曜日：{time}', {'day': _days[i], 'time': formatMinutes(value)}),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [

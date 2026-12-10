@@ -8,6 +8,7 @@ import '../../../data/models/question.dart';
 import '../../vocab/providers/vocab_detail_controller.dart';
 import 'option_button.dart';
 import 'term_popup.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 問題文：出典・文章・プログラム・図（画像）を上から順に出す。
 /// 文章はふりがな付き（設定でオン・オフ）。点線の単語を押すと、読みと意味が出る。
@@ -70,7 +71,7 @@ class ChoicesView extends ConsumerWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text('解答群', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+          Text(tr('解答群'), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
           const SizedBox(height: 8),
           QuestionImage(assetPath: question.choicesImagePath!),
           const SizedBox(height: 16),
@@ -139,7 +140,7 @@ class QuestionImage extends StatelessWidget {
             scale: _scale,
             fit: BoxFit.contain,
             errorBuilder: (context, error, stack) =>
-                const Text('（図を表示できませんでした）', style: TextStyle(color: AppColors.textMuted)),
+                Text(tr('（図を表示できませんでした）'), style: TextStyle(color: AppColors.textMuted)),
           ),
         ),
       ),
@@ -166,7 +167,7 @@ class QuestionImage extends StatelessWidget {
               child: IconButton(
                 onPressed: () => Navigator.of(context).pop(),
                 icon: const Icon(Icons.close_rounded),
-                tooltip: '閉じる',
+                tooltip: tr('閉じる'),
               ),
             ),
           ],

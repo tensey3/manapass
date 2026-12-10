@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../providers/home_data_source.dart';
 import 'home_card.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 今日の目標の進み具合を丸いグラフで表示するカード。
 class GoalProgressChart extends StatelessWidget {
@@ -54,11 +55,11 @@ class GoalProgressChart extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '今日の目標',
+            tr('今日の目標'),
             style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
           ),
           Text(
-            data.remaining == 0 ? '目標達成!' : 'あと${data.remaining}問',
+            data.remaining == 0 ? tr('目標達成!') : tr('あと{n}問', {'n': data.remaining}),
             style: textTheme.labelMedium?.copyWith(
               color: AppColors.textMuted,
               fontWeight: FontWeight.w700,

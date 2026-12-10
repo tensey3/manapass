@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
 import '../providers/home_data_source.dart';
 import 'home_card.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 「試験まで あと ○日」と試験日を表示するカード。
 class CountdownCard extends StatelessWidget {
@@ -28,9 +29,9 @@ class CountdownCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (data.examName != null)
-            Text(data.examName!, style: muted, maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(tr(data.examName!), style: muted, maxLines: 1, overflow: TextOverflow.ellipsis),
           Text(
-            '試験まで あと',
+            tr('試験まで あと'),
             style: textTheme.labelLarge?.copyWith(
               color: AppColors.textMuted,
               fontWeight: FontWeight.w800,
@@ -52,13 +53,13 @@ class CountdownCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Text(
-                '日',
+                tr('日'),
                 style: textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
             ],
           ),
           Text(
-            examDate == null ? '試験日を設定してください' : DateFormat('M月d日(E)', 'ja').format(examDate),
+            examDate == null ? tr('試験日を設定してください') : DateFormat.MMMEd(dateLocale).format(examDate),
             style: muted,
           ),
         ],

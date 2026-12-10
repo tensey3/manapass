@@ -8,6 +8,7 @@ import '../widgets/confirm_dialog.dart';
 import '../widgets/password_confirm_dialog.dart';
 import '../widgets/settings_page.dart';
 import '../widgets/settings_tile.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// アカウント：ログイン中のユーザー、同期、ログアウト、アカウント削除。
 class AccountScreen extends ConsumerWidget {
@@ -18,29 +19,29 @@ class AccountScreen extends ConsumerWidget {
   }
 
   Future<void> _logout(BuildContext context, WidgetRef ref) async {
-    final ok = await showConfirmDialog(context, title: 'ログアウトしますか？', ok: 'ログアウト');
+    final ok = await showConfirmDialog(context, title: tr('ログアウトしますか？'), ok: tr('ログアウト'));
     if (!ok || !context.mounted) return;
     try {
       await signOut(ref);
     } catch (_) {
-      if (context.mounted) _toast(context, 'ログアウトできませんでした。もう一度お試しください');
+      if (context.mounted) _toast(context, tr('ログアウトできませんでした。もう一度お試しください'));
       return;
     }
     if (context.mounted) context.go(Routes.signIn);
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
-    const title = 'アカウントを削除しますか？';
-    const message = '学習記録と単語帳がすべて消えます。元に戻せません。';
+    final title = tr('アカウントを削除しますか？');
+    final message = tr('学習記録と単語帳がすべて消えます。元に戻せません。');
     final deleted = await showPasswordConfirmDialog(
       context,
       title: title,
-      message: '$message\n確認のため、パスワードを入力してください。',
-      ok: '削除する',
+      message: '$message\n${tr('確認のため、パスワードを入力してください。')}',
+      ok: tr('削除する'),
       onConfirm: (password) => deleteAccount(ref, password: password),
     );
     if (!deleted || !context.mounted) return;
-    _toast(context, 'アカウントを削除しました');
+    _toast(context, tr('アカウントを削除しました'));
     context.go(Routes.signIn);
   }
 
@@ -49,16 +50,16 @@ class AccountScreen extends ConsumerWidget {
     final account = ref.watch(accountProvider);
     if (account == null) {
       return SettingsPage(
-        title: 'アカウント',
+        title: tr('アカウント'),
         children: [
-          const NoteBox('ログインしていません。ログインすると、学習記録がアカウントに保存されます。'),
+          NoteBox(tr('ログインしていません。ログインすると、学習記録がアカウントに保存されます。')),
           const SizedBox(height: 20),
           SizedBox(
             height: 54,
             child: FilledButton.icon(
               onPressed: () => context.go(Routes.signIn),
               icon: const Icon(Icons.login_rounded),
-              label: const Text('ログイン', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+              label: Text(tr('ログイン'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
               style: FilledButton.styleFrom(
                 backgroundColor: SettingsStyle.primary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SettingsStyle.buttonRadius)),
@@ -71,7 +72,7 @@ class AccountScreen extends ConsumerWidget {
 
     final name = account.name;
     return SettingsPage(
-      title: 'アカウント',
+      title: tr('アカウント'),
       children: [
         SettingsCard(
           child: Row(
@@ -113,12 +114,12 @@ class AccountScreen extends ConsumerWidget {
         const SizedBox(height: 22),
         SettingsGroup(
           children: [
-            SettingsRow(icon: Icons.login_rounded, title: 'ログイン方法', value: account.signInMethod),
-            const SettingsRow(
+            SettingsRow(icon: Icons.login_rounded, title: tr('ログイン方法'), value: trData(account.signInMethod)),
+            SettingsRow(
               icon: Icons.cloud_done_rounded,
-              title: 'データの同期',
-              subtitle: '問題の解答記録はアカウントに保存されます',
-              value: '済み',
+              title: tr('データの同期'),
+              subtitle: tr('問題の解答記録はアカウントに保存されます'),
+              value: tr('済み'),
               color: SettingsStyle.correct,
             ),
           ],
@@ -129,7 +130,7 @@ class AccountScreen extends ConsumerWidget {
           child: OutlinedButton.icon(
             onPressed: () => _logout(context, ref),
             icon: const Icon(Icons.logout_rounded),
-            label: const Text('ログアウト', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
+            label: Text(tr('ログアウト'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
             style: OutlinedButton.styleFrom(
               foregroundColor: SettingsStyle.primaryText,
               backgroundColor: Colors.white,
@@ -142,8 +143,8 @@ class AccountScreen extends ConsumerWidget {
         Center(
           child: TextButton(
             onPressed: () => _delete(context, ref),
-            child: const Text(
-              'アカウントを削除',
+            child: Text(
+              tr('アカウントを削除'),
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: SettingsStyle.wrongText),
             ),
           ),

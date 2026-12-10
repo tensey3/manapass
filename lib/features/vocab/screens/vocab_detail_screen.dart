@@ -10,6 +10,7 @@ import '../widgets/related_question_card.dart';
 import '../widgets/vocab_page.dart';
 import '../widgets/word_label_chip.dart';
 import '../widgets/wordbook_toggle_button.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 単語1つ：読み、意味、出てくる問題、単語帳への追加 / 削除。
 /// 開くたびに「調べた回数」を1つ増やす（設定の「英語を少しずつ減らす」で使う）。
@@ -43,13 +44,13 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
           loading: () => const VocabPage(
             children: [Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()))],
           ),
-          error: (error, stackTrace) => const VocabPage(
-            children: [Padding(padding: EdgeInsets.all(40), child: Center(child: Text('読み込みに失敗しました')))],
+          error: (error, stackTrace) => VocabPage(
+            children: [Padding(padding: EdgeInsets.all(40), child: Center(child: Text(tr('読み込みに失敗しました'))))],
           ),
           data: (detail) {
             if (detail == null) {
-              return const VocabPage(
-                children: [Padding(padding: EdgeInsets.all(40), child: Center(child: Text('この単語は見つかりません')))],
+              return VocabPage(
+                children: [Padding(padding: EdgeInsets.all(40), child: Center(child: Text(tr('この単語は見つかりません'))))],
               );
             }
             final word = detail.word;
@@ -76,19 +77,19 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        '意味',
+                      Text(
+                        tr('意味'),
                         style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: VocabStyle.muted),
                       ),
                       const SizedBox(height: 6),
                       if (hideEnglish) ...[
-                        const Text(
-                          'この単語は3回以上調べたので、英語を隠しています。',
+                        Text(
+                          tr('この単語は3回以上調べたので、英語を隠しています。'),
                           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'タップして英語を見る',
+                          tr('タップして英語を見る'),
                           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
                         ),
                       ] else
@@ -97,7 +98,7 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                const Text('出てくる問題', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
+                Text(tr('出てくる問題'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900)),
                 const SizedBox(height: 10),
                 ..._relatedQuestions(ref.watch(relatedQuestionsProvider(word.text)), word.text),
                 const SizedBox(height: 24),
@@ -117,9 +118,9 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
       loading: () => const [
         Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator())),
       ],
-      error: (error, stackTrace) => const [Text('問題を読み込めませんでした', style: muted)],
+      error: (error, stackTrace) => [Text(tr('問題を読み込めませんでした'), style: muted)],
       data: (questions) {
-        if (questions.isEmpty) return const [Text('この単語が出てくる問題は、まだありません', style: muted)];
+        if (questions.isEmpty) return [Text(tr('この単語が出てくる問題は、まだありません'), style: muted)];
         final shown = _showAllQuestions ? questions : questions.take(VocabDetailScreen.shownQuestions).toList();
         final rest = questions.length - shown.length;
         return [
@@ -133,7 +134,7 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
               child: TextButton(
                 onPressed: () => setState(() => _showAllQuestions = true),
                 child: Text(
-                  'ほかに$rest問を見る',
+                  tr('ほかに{n}問を見る', {'n': rest}),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
                 ),
               ),

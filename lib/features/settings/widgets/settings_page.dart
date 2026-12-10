@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 設定画面で使う色と角の丸さ。
 abstract final class SettingsStyle {
@@ -61,7 +62,7 @@ class SettingsPage extends StatelessWidget {
                     if (showBack) ...[
                       IconButton(
                         onPressed: () => _back(context),
-                        tooltip: '戻る',
+                        tooltip: tr('戻る'),
                         icon: const Icon(Icons.arrow_back_rounded, color: SettingsStyle.ink),
                       ),
                       const SizedBox(width: 4),
@@ -155,7 +156,7 @@ Widget settingsLoading() => const Padding(
       child: Center(child: CircularProgressIndicator()),
     );
 
-Widget settingsError() => const Padding(
+Widget settingsError() => Padding(
       padding: EdgeInsets.all(40),
-      child: Center(child: Text('読み込みに失敗しました')),
+      child: Center(child: Text(tr('読み込みに失敗しました'))),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// パスワードを入れてもらってから、元に戻せない操作をする確認画面。
 /// [onConfirm] は失敗したらメッセージを、成功したら null を返す。
@@ -46,7 +47,7 @@ class _PasswordConfirmDialogState extends State<_PasswordConfirmDialog> {
 
   Future<void> _submit() async {
     if (_password.text.isEmpty) {
-      setState(() => _error = 'パスワードを入力してください');
+      setState(() => _error = tr('パスワードを入力してください'));
       return;
     }
     setState(() {
@@ -85,12 +86,12 @@ class _PasswordConfirmDialogState extends State<_PasswordConfirmDialog> {
             autofocus: true,
             onSubmitted: (_) => _submit(),
             decoration: InputDecoration(
-              labelText: 'パスワード',
+              labelText: tr('パスワード'),
               errorText: _error,
               errorMaxLines: 3,
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(SettingsStyle.smallRadius)),
               suffixIcon: IconButton(
-                tooltip: _hidden ? 'パスワードを表示' : 'パスワードを隠す',
+                tooltip: _hidden ? tr('パスワードを表示') : tr('パスワードを隠す'),
                 onPressed: () => setState(() => _hidden = !_hidden),
                 icon: Icon(_hidden ? Icons.visibility_rounded : Icons.visibility_off_rounded),
               ),
@@ -101,8 +102,8 @@ class _PasswordConfirmDialogState extends State<_PasswordConfirmDialog> {
       actions: [
         TextButton(
           onPressed: _busy ? null : () => Navigator.pop(context, false),
-          child: const Text(
-            'キャンセル',
+          child: Text(
+            tr('キャンセル'),
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: SettingsStyle.muted),
           ),
         ),

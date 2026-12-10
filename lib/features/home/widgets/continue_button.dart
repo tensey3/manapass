@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 青い角丸の「続きから」ボタン。
 /// スマホでは横幅いっぱいにするため、width を変えられる。
@@ -19,7 +20,7 @@ class ContinueButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
       onPressed: onPressed,
-      child: const Text('続きから', style: TextStyle(fontSize: 15)),
+      child: Text(tr('続きから'), style: TextStyle(fontSize: 15)),
     ),
   );
 }

@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../data/repositories/question_repository.dart';
 import '../../quiz/screens/question_answer_screen.dart';
 import '../providers/question_list_controller.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 問題画面：ランダムクイズ・模擬試験 と、年度別の問題（科目A / 科目B）。
 class QuestionListScreen extends ConsumerWidget {
@@ -28,13 +29,13 @@ class QuestionListScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            const Text('問題', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87)),
+            Text(tr('問題'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87)),
             const SizedBox(height: 20),
             Row(
               children: [
-                _ActionButton(icon: Icons.shuffle_rounded, label: 'ランダムクイズ', onTap: () => context.push(Routes.randomQuiz)),
+                _ActionButton(icon: Icons.shuffle_rounded, label: tr('ランダムクイズ'), onTap: () => context.push(Routes.randomQuiz)),
                 const SizedBox(width: 16),
-                _ActionButton(icon: Icons.timer, label: '模擬試験', onTap: () => context.push(Routes.mockExam)),
+                _ActionButton(icon: Icons.timer, label: tr('模擬試験'), onTap: () => context.push(Routes.mockExam)),
               ],
             ),
             const SizedBox(height: 24),
@@ -44,7 +45,7 @@ class QuestionListScreen extends ConsumerWidget {
               runSpacing: 12,
               spacing: 12,
               children: [
-                const Text('年度別', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
+                Text(tr('年度別'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
                 _SubjectTabs(
                   subjects: _subjects,
                   selected: subject,
@@ -60,8 +61,8 @@ class QuestionListScreen extends ConsumerWidget {
               ),
               error: (error, _) => Column(
                 children: [
-                  const Text('問題を読み込めませんでした'),
-                  TextButton(onPressed: () => ref.invalidate(examsProvider), child: const Text('再読み込み')),
+                  Text(tr('問題を読み込めませんでした')),
+                  TextButton(onPressed: () => ref.invalidate(examsProvider), child: Text(tr('再読み込み'))),
                 ],
               ),
               data: (all) => Column(
@@ -87,7 +88,7 @@ class QuestionListScreen extends ConsumerWidget {
     if (!context.mounted || questions.isEmpty) return;
     var start = questions.indexWhere((q) => !records.containsKey(q.id.toString()));
     if (start < 0) start = 0;
-    await openQuiz(context, ref, title: '${exam.title} ${exam.subject}', questions: questions, startIndex: start);
+    await openQuiz(context, ref, title: '${trExamTitle(exam.title)} ${trData(exam.subject)}', questions: questions, startIndex: start);
   }
 }
 
@@ -158,7 +159,7 @@ class _SubjectTabs extends StatelessWidget {
                         : const [],
                   ),
                   child: Text(
-                    s,
+                    trData(s),
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
@@ -212,10 +213,10 @@ class _ExamCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(exam.title,
+                      Text(trExamTitle(exam.title),
                           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87)),
                       const SizedBox(height: 4),
-                      Text('${exam.subject}・$total問', style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+                      Text(tr('{subject}・{n}問', {'subject': trData(exam.subject), 'n': total}), style: TextStyle(fontSize: 12, color: Colors.grey[600])),
                     ],
                   ),
                 ),

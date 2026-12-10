@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../settings/providers/settings_controller.dart';
 import '../../vocab/providers/vocab_detail_controller.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 問題を解く画面の上にある「ふりがな」のオン・オフ。設定画面の「ふりがな」と同じもの。
 class FuriganaToggleButton extends ConsumerWidget {
@@ -13,7 +14,7 @@ class FuriganaToggleButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final on = ref.watch(vocabSettingsProvider).furigana;
     return Tooltip(
-      message: on ? 'ふりがなを消す' : 'ふりがなを出す',
+      message: on ? tr('ふりがなを消す') : tr('ふりがなを出す'),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: () => ref.read(settingsProvider.notifier).setFurigana(!on),
@@ -24,7 +25,7 @@ class FuriganaToggleButton extends ConsumerWidget {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: on ? AppColors.menuSelectedBorder : AppColors.track),
           ),
-          child: Text('ふりがな',
+          child: Text(tr('ふりがな'),
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,

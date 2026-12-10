@@ -10,6 +10,7 @@ import '../providers/home_data_source.dart';
 import '../widgets/continue_button.dart';
 import '../widgets/countdown_card.dart';
 import '../widgets/goal_progress_chart.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// ホーム画面（左サイドバーは app/shell 側。ここは中身だけ）。
 /// 広い画面: カード2枚を横に並べる。スマホ: 縦に並べる。
@@ -31,10 +32,10 @@ class HomeScreen extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('読み込みに失敗しました'),
+                Text(tr('読み込みに失敗しました')),
                 TextButton(
                   onPressed: () => ref.invalidate(homeProvider),
-                  child: const Text('再読み込み'),
+                  child: Text(tr('再読み込み')),
                 ),
               ],
             ),

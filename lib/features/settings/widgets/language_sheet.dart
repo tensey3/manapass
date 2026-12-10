@@ -3,11 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/settings_controller.dart';
 import 'settings_page.dart';
+import 'package:testflutter/core/l10n/tr.dart';
 
 /// 言語の名前は、それぞれの言語で書く。
 const languageNames = {'ja': '日本語', 'en': 'English'};
 
-/// 下から出る 日本語 / English の選択シート。
+/// 下から出る言語の選択シート。
 void showLanguageSheet(BuildContext context, WidgetRef ref) {
   showModalBottomSheet<void>(
     context: context,
@@ -25,9 +26,9 @@ void showLanguageSheet(BuildContext context, WidgetRef ref) {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Padding(
+                Padding(
                   padding: EdgeInsets.fromLTRB(8, 0, 8, 10),
-                  child: Text('言語', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+                  child: Text(tr('言語'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
                 ),
                 for (final MapEntry(key: code, value: name) in languageNames.entries)
                   ListTile(
@@ -42,7 +43,7 @@ void showLanguageSheet(BuildContext context, WidgetRef ref) {
                     },
                   ),
                 const SizedBox(height: 8),
-                const NoteBox('選んだ言語は保存されます。アプリ全体の表示の切り替えは、今後対応予定です。'),
+                NoteBox(tr('問題文は日本語のままです。メニューやボタンの言葉が変わります。')),
               ],
             ),
           ),
