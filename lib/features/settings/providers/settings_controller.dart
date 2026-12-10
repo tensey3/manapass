@@ -20,7 +20,7 @@ class SettingsState {
   final String themeId; // テーマカラー
   final String font; // フォント
   final ThemeMode themeMode; // ライト / ダーク / 端末に合わせる
-  final String language; // 'ja' / 'en'（languageNames にある言語）
+  final String language; // 'ja' / 'en' / 'de' / 'ru' / 'es'（languageNames にある言語）
 
   SettingsState copyWith({
     bool? furigana,

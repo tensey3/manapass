@@ -6,7 +6,7 @@ import 'settings_page.dart';
 import 'package:testflutter/core/l10n/tr.dart';
 
 /// 言語の名前は、それぞれの言語で書く。
-const languageNames = {'ja': '日本語', 'en': 'English'};
+const languageNames = {'ja': '日本語', 'en': 'English', 'de': 'Deutsch', 'ru': 'Русский', 'es': 'Español'};
 
 /// 下から出る言語の選択シート。
 void showLanguageSheet(BuildContext context, WidgetRef ref) {

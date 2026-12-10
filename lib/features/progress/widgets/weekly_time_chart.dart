@@ -16,6 +16,9 @@ class WeeklyTimeChart extends StatelessWidget {
   static const _dayNames = {
     'ja': ['月', '火', '水', '木', '金', '土', '日'],
     'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    'de': ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+    'ru': ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+    'es': ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'],
   };
   static List<String> get _days => _dayNames[appLanguage] ?? _dayNames['ja']!;
   static const _barArea = 150.0; // 一番長い棒の高さ

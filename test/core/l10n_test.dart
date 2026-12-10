@@ -1,7 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:testflutter/core/l10n/strings_de.dart';
 import 'package:testflutter/core/l10n/strings_en.dart';
+import 'package:testflutter/core/l10n/strings_es.dart';
+import 'package:testflutter/core/l10n/strings_ru.dart';
+import 'package:testflutter/features/settings/widgets/language_sheet.dart';
 import 'package:testflutter/core/l10n/tr.dart';
 
 /// lib の中で tr('...') に書いた日本語の文を全部集める（'a' 'b' のようにつないだ文も1つにする）。
@@ -21,7 +25,7 @@ Set<String> _keysInCode() {
 Set<String> _slots(String s) => RegExp(r'\{\w+\}').allMatches(s).map((m) => m.group(0)!).toSet();
 
 void main() {
-  final tables = {'en': stringsEn};
+  final tables = {'en': stringsEn, 'de': stringsDe, 'ru': stringsRu, 'es': stringsEs};
 
   test('画面の文は、どの言語にも訳がある', () {
     final keys = _keysInCode();
@@ -30,6 +34,13 @@ void main() {
       final missing = keys.where((k) => !table.containsKey(k)).toList();
       expect(missing, isEmpty, reason: '$lang に訳がない文');
     }
+  });
+
+  test('どの言語も、英語と同じ文がそろっている（データから来る名前も）', () {
+    for (final MapEntry(key: lang, value: table) in tables.entries) {
+      expect(table.keys.toSet(), stringsEn.keys.toSet(), reason: lang);
+    }
+    expect(languageNames.keys.toSet(), {'ja', ...tables.keys});
   });
 
   test('訳の {n} などは日本語と同じ', () {
@@ -48,5 +59,8 @@ void main() {
     expect(trData('科目A・ネットワーク'), 'Subject A · ネットワーク');
     expect(trExamTitle('令和7年度 公開問題'), 'FY2025 exam');
     expect(trExamTitle('サンプル問題'), 'Sample questions');
+    appLanguage = 'de';
+    expect(tr('{n}問', {'n': 5}), '5 Fragen');
+    expect(trExamTitle('令和7年度 公開問題'), 'Prüfung 2025');
   });
 }

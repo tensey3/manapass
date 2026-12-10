@@ -122,6 +122,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
             Text(tr('科目'), style: TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
             SegmentedButton<String>(
+              showSelectedIcon: false, // 長い言語でも文字が折り返さないように
               segments: [
                 ButtonSegment(value: 'すべて', label: Text(tr('すべて'))),
                 ButtonSegment(value: '科目A', label: Text(tr('科目A'))),
@@ -134,6 +135,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
             Text(tr('問題数'), style: TextStyle(fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
             SegmentedButton<int?>(
+              showSelectedIcon: false, // 長い言語でも文字が折り返さないように
               segments: [
                 for (final c in _counts) ButtonSegment(value: c, label: Text(tr('{n}問', {'n': c}))),
                 ButtonSegment(value: null, label: Text(tr('全問'))),

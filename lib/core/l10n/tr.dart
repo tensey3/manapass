@@ -1,4 +1,7 @@
+import 'strings_de.dart';
 import 'strings_en.dart';
+import 'strings_es.dart';
+import 'strings_ru.dart';
 
 /// アプリの表示言語（設定の「言語」）。app.dart が設定に合わせて変える。
 /// 言語が変わると ThemeRefresher が開いている画面をすべて描き直す。
@@ -7,6 +10,9 @@ String appLanguage = 'ja';
 /// 言語ごとの訳。キーは日本語の文。ない言語・ない文は日本語のまま出す。
 const _tables = <String, Map<String, String>>{
   'en': stringsEn,
+  'de': stringsDe,
+  'ru': stringsRu,
+  'es': stringsEs,
 };
 
 /// 画面に出す文を、今の言語にする。
