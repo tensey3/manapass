@@ -6,6 +6,7 @@ import '../../vocab/providers/dictionary_controller.dart';
 import '../../vocab/providers/lookup_controller.dart';
 import '../../vocab/providers/vocab_detail_controller.dart';
 import '../../vocab/providers/wordbook_controller.dart';
+import '../../vocab/widgets/english_fallback_note.dart';
 import '../../vocab/widgets/word_label_chip.dart';
 import '../../vocab/widgets/wordbook_toggle_button.dart';
 import 'package:testflutter/core/l10n/tr.dart';
@@ -85,8 +86,10 @@ class _TermPopupState extends ConsumerState<TermPopup> {
                   label: Text(tr('英語の意味を見る')),
                 ),
               )
-            else
+            else ...[
               Text(word.meaning, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.5)),
+              EnglishFallbackNote(word: word),
+            ],
             const SizedBox(height: 18),
             WordbookToggleButton(
               isSaved: saved.contains(word.text),

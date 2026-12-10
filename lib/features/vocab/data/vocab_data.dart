@@ -11,12 +11,27 @@ enum WordLabel {
 
 /// 用語集の1語。
 class Word {
-  const Word({required this.text, this.reading, required this.meaning, this.label = WordLabel.checked});
+  const Word({
+    required this.text,
+    this.reading,
+    required this.meaning,
+    this.label = WordLabel.checked,
+    this.inEnglish = false,
+  });
 
   final String text; // 問題に書かれているとおり（例：排他制御）
   final String? reading; // ひらがな。カタカナの言葉は null
-  final String meaning; // 英語の意味
+  final String meaning; // 意味（設定の言語。その言語の意味がなければ英語）
   final WordLabel label;
+  final bool inEnglish; // 選んだ言語の意味がないので、英語の意味を出している
+
+  Word copyWith({String? meaning, bool? inEnglish}) => Word(
+        text: text,
+        reading: reading,
+        meaning: meaning ?? this.meaning,
+        label: label,
+        inEnglish: inEnglish ?? this.inEnglish,
+      );
 }
 
 const _words = [

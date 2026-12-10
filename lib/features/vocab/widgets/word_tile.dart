@@ -51,7 +51,7 @@ class WordTile extends StatelessWidget {
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                   )
                 : Text(
-                    word.meaning,
+                    word.inEnglish ? '${word.meaning} ${tr('（英語）')}' : word.meaning,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.right,

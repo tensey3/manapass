@@ -260,6 +260,8 @@ const stringsDe = <String, String>{
   '自動翻訳・誤りの可能性あり': 'Automatisch übersetzt, evtl. fehlerhaft',
   '検索': 'Suchen',
   '英語は隠しています': 'Übersetzung ausgeblendet',
+  'この言語の意味がないので、英語で表示しています': 'Keine deutsche Bedeutung vorhanden – auf Englisch angezeigt',
+  '（英語）': '(Englisch)',
   '単語帳から外す': 'Aus Vokabelheft entfernen',
   '単語帳に追加': 'Zum Vokabelheft hinzufügen',
 };

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/vocab_data.dart';
 import '../providers/vocab_detail_controller.dart';
 import '../providers/wordbook_controller.dart';
+import '../widgets/english_fallback_note.dart';
 import '../widgets/vocab_page.dart';
 import '../widgets/word_label_chip.dart';
 import 'package:testflutter/core/l10n/tr.dart';
@@ -202,6 +203,7 @@ class _ReviewState extends State<_Review> {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
           ),
+          EnglishFallbackNote(word: word, center: true),
           const SizedBox(height: 14),
           WordLabelChip(label: word.label),
         ],

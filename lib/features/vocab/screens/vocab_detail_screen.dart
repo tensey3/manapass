@@ -6,6 +6,7 @@ import '../providers/lookup_controller.dart';
 import '../providers/related_questions_controller.dart';
 import '../providers/vocab_detail_controller.dart';
 import '../providers/wordbook_controller.dart';
+import '../widgets/english_fallback_note.dart';
 import '../widgets/related_question_card.dart';
 import '../widgets/vocab_page.dart';
 import '../widgets/word_label_chip.dart';
@@ -92,8 +93,10 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
                           tr('タップして英語を見る'),
                           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: VocabStyle.primaryText),
                         ),
-                      ] else
+                      ] else ...[
                         Text(word.meaning, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
+                        EnglishFallbackNote(word: word),
+                      ],
                     ],
                   ),
                 ),

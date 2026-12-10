@@ -258,6 +258,8 @@ const stringsEs = <String, String>{
   '自動翻訳・誤りの可能性あり': 'Traducción automática, puede tener errores',
   '検索': 'Buscar',
   '英語は隠しています': 'Traducción oculta',
+  'この言語の意味がないので、英語で表示しています': 'No hay significado en español, se muestra en inglés',
+  '（英語）': '(inglés)',
   '単語帳から外す': 'Quitar del vocabulario',
   '単語帳に追加': 'Añadir al vocabulario',
 };

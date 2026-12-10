@@ -255,6 +255,8 @@ const stringsEn = <String, String>{
   '自動翻訳・誤りの可能性あり': 'Auto-translated, may be wrong',
   '検索': 'Search',
   '英語は隠しています': 'English hidden',
+  'この言語の意味がないので、英語で表示しています': 'No meaning in this language, so it is shown in English',
+  '（英語）': '(English)',
   '単語帳から外す': 'Remove from wordbook',
   '単語帳に追加': 'Add to wordbook',
 };
