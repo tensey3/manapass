@@ -110,6 +110,10 @@ class Question {
 
   String? get choicesImagePath => choicesImage == null ? null : 'assets/questions/img/$choicesImage';
 
+  /// 古い試験の午後の問題を、空欄ごとに分けたもの（試験ID が 〜_pm。tool/questions/extract_pm.py で作る）。
+  /// 長い問題文を同じ問題の空欄で共有しているので、模擬試験には出さない。
+  bool get isSplitBlank => exam?.endsWith('_pm') ?? false;
+
   // --- 互換性のための Getter ---
   String get questionText => question;
   List<String> get options => choices;

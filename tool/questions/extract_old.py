@@ -160,9 +160,9 @@ class Checker:
         # 新しい試験の問題（文字データの PDF から作った、正しい文）のカタカナ語も入れる
         qdir = os.path.join(HERE, '..', '..', 'assets', 'questions')
         for name in os.listdir(qdir):
-            if name.endswith('.json') and name != 'index.json' and '_am' not in name:
+            if name.endswith('.json') and name != 'index.json' and '_am' not in name and '_pm' not in name:
                 for q in json.load(open(os.path.join(qdir, name), encoding='utf-8')):
-                    # 古い試験（このスクリプトで作ったもの）は入れない
+                    # 古い試験（このスクリプトと extract_pm.py で作ったもの）は入れない
                     for t in [q['question']] + q['choices']:
                         for w in re.findall(r'[ァ-ヶー]{2,}', t):
                             self.kata.add(w)
