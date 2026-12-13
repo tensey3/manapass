@@ -67,7 +67,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
     }
   }
 
-  List<Question> get _pool => _all.where((q) => _subject == 'すべて' || q.subject == _subject).toList();
+  List<Question> get _pool => _all.where((q) => q.sameAs == null && (_subject == 'すべて' || q.subject == _subject)).toList();
 
   Future<void> _start() async {
     final picked = _pool..shuffle(Random());

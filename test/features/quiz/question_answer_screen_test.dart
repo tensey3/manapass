@@ -9,6 +9,7 @@ import 'package:testflutter/features/question/providers/question_list_controller
 import 'package:testflutter/features/question/screens/question_list_screen.dart';
 import 'package:testflutter/features/quiz/screens/mock_exam_screen.dart';
 import 'package:testflutter/features/quiz/screens/question_answer_screen.dart';
+import 'package:testflutter/features/quiz/widgets/option_button.dart';
 import 'package:testflutter/features/quiz/widgets/question_body.dart';
 
 /// 本物の問題データ（assets/questions）を全部、問題画面に出してみる。
@@ -22,6 +23,13 @@ void main() {
     codeTextStyle = () => const TextStyle(fontSize: 15, height: 1.6);
     all = await QuestionRepository(null, null, rootBundle).getAllQuestions();
   });
+
+  // 答えのボタン（ア〜エ）。問題文の中の1字（ヘルプラインの「イ」など）とまちがえないように、ボタンの中の字を探す
+  Finder answerButton(String label) => find.descendant(
+        of: find.byWidgetPredicate(
+            (w) => (w is OptionButton && w.label == label) || (w is LabelOnlyButton && w.label == label)),
+        matching: find.text(label),
+      );
 
   Future<void> show(WidgetTester tester, Size size, Widget child) async {
     tester.view.physicalSize = size;
@@ -42,7 +50,7 @@ void main() {
 
         // 正解を押す（押すとすぐ答え合わせ）
         final label = ['ア', 'イ', 'ウ', 'エ', 'オ', 'カ', 'キ', 'ク', 'ケ', 'コ'][q.answerIndex];
-        final target = find.text(label).last;
+        final target = answerButton(label).first;
         await tester.ensureVisible(target);
         await tester.tap(target);
         await tester.pump();
@@ -98,8 +106,8 @@ void main() {
     );
     for (var i = 0; i < questions.length; i++) {
       final label = ['ア', 'イ', 'ウ', 'エ'][questions[i].answerIndex];
-      await tester.ensureVisible(find.text(label).last);
-      await tester.tap(find.text(label).last);
+      await tester.ensureVisible(answerButton(label).first);
+      await tester.tap(answerButton(label).first);
       await tester.pump();
       await tester.tap(find.text(i < questions.length - 1 ? '次へ' : '提出する'));
       await tester.pump();

@@ -33,7 +33,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
     try {
       final subject = isSubjectA ? '科目A' : '科目B';
       final all = await ref.read(questionRepositoryProvider).getAllQuestions();
-      final pool = all.where((q) => q.subject == subject).toList()..shuffle(Random());
+      final pool = all.where((q) => q.subject == subject && q.sameAs == null).toList()..shuffle(Random());
       final questions = pool.take(isSubjectA ? _countA : _countB).toList();
       if (!mounted || questions.isEmpty) return;
       await Navigator.of(context, rootNavigator: true).push(

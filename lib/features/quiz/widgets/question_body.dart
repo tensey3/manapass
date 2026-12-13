@@ -67,6 +67,21 @@ class ChoicesView extends ConsumerWidget {
     final settings = ref.watch(vocabSettingsProvider);
     final ruby = question.choicesRuby;
     final count = question.choices.length;
+    // 選択肢も問題の画像の中にある（古い過去問で、全体を1枚の画像にした問題）→ ア〜エ のボタンだけ
+    if (question.choicesImagePath == null && question.choices.every((c) => c.isEmpty)) {
+      return Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        children: [
+          for (var i = 0; i < count; i++)
+            LabelOnlyButton(
+              label: choiceLabel(i),
+              state: stateOf(i),
+              onTap: onSelect == null ? null : () => onSelect!(i),
+            ),
+        ],
+      );
+    }
     if (question.choicesImagePath != null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -104,6 +104,10 @@ class Question {
   /// 選択肢のふりがな（choices と同じ順）。ないときは空。
   final List<List<RubyToken>> choicesRuby;
 
+  /// 別の年にも同じ問題が出ているとき、その「元」の問題ID。
+  /// 模擬試験・ランダムクイズでは、同じ問題が2回出ないように元のほうだけを使う。
+  final String? sameAs;
+
   String? get choicesImagePath => choicesImage == null ? null : 'assets/questions/img/$choicesImage';
 
   // --- 互換性のための Getter ---
@@ -131,6 +135,7 @@ class Question {
     this.blocks = const [],
     this.choicesImage,
     this.choicesRuby = const [],
+    this.sameAs,
   })  : question = question ?? questionText ?? '',
         choices = choices ?? options ?? const [],
         answerIndex = answerIndex ?? correctIndex ?? 0,
@@ -202,6 +207,7 @@ class Question {
       choicesRuby: map['choicesRuby'] is List
           ? [for (final c in map['choicesRuby'] as List) RubyToken.listFrom(c)]
           : const [],
+      sameAs: _asNullableString(map['sameAs']),
     );
   }
 
@@ -245,6 +251,7 @@ class Question {
       if (number != null) 'number': number,
       if (blocks.isNotEmpty) 'blocks': blocks.map((b) => b.toMap()).toList(),
       if (choicesImage != null) 'choicesImage': choicesImage,
+      if (sameAs != null) 'sameAs': sameAs,
       if (choicesRuby.isNotEmpty) 'choicesRuby': [for (final c in choicesRuby) c.map((t) => t.toMap()).toList()],
     };
   }

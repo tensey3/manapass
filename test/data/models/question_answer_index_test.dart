@@ -54,8 +54,16 @@ void main() {
           expect(q.source, startsWith('出典：'), reason: id);
           expect(q.blocks, isNotEmpty, reason: id);
           // 解答群が画像でなければ、選択肢の文字が全部ある
+          // （古い過去問で、選択肢まで問題の画像に入っているときは、選択肢が4つとも空）
           if (q.choicesImage == null) {
-            expect(q.choices.every((c) => c.trim().isNotEmpty), isTrue, reason: id);
+            final wholePicture = q.choices.length == 4 &&
+                q.choices.every((c) => c.isEmpty) &&
+                q.blocks.any((b) => b.type == 'image');
+            expect(wholePicture || q.choices.every((c) => c.trim().isNotEmpty), isTrue, reason: id);
+          }
+          // 別の年と同じ問題なら、元の問題が実際にある
+          if (q.sameAs != null) {
+            expect(q.sameAs, isNot(id), reason: id);
           }
           count++;
         }
