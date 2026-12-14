@@ -23,13 +23,13 @@ class QuestionListScreen extends ConsumerWidget {
     final records = ref.watch(answerRecordsProvider).valueOrNull ?? const <String, AnswerRecord>{};
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundSoft,
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(answerRecordsProvider.future),
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
-            Text(tr('問題'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black87)),
+            Text(tr('問題'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.black87)),
             const SizedBox(height: 20),
             Row(
               children: [
@@ -45,7 +45,7 @@ class QuestionListScreen extends ConsumerWidget {
               runSpacing: 12,
               spacing: 12,
               children: [
-                Text(tr('年度別'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.black87)),
+                Text(tr('年度別'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.black87)),
                 _SubjectTabs(
                   subjects: _subjects,
                   selected: subject,
@@ -108,9 +108,9 @@ class _ActionButton extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 4),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.surface,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.grey[200]!),
+            border: Border.all(color: AppColors.grey200),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -119,7 +119,7 @@ class _ActionButton extends StatelessWidget {
               const SizedBox(height: 8),
               Text(label,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Colors.black87)),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.black87)),
             ],
           ),
         ),
@@ -141,7 +141,7 @@ class _SubjectTabs extends StatelessWidget {
     return Container(
       width: 290,
       height: 40,
-      decoration: BoxDecoration(color: Colors.grey[200], borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(color: AppColors.grey200, borderRadius: BorderRadius.circular(8)),
       child: Row(
         children: [
           for (final s in subjects)
@@ -152,7 +152,7 @@ class _SubjectTabs extends StatelessWidget {
                   alignment: Alignment.center,
                   margin: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
-                    color: s == selected ? Colors.white : Colors.transparent,
+                    color: s == selected ? AppColors.surface : Colors.transparent,
                     borderRadius: BorderRadius.circular(6),
                     boxShadow: s == selected
                         ? [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 4, offset: const Offset(0, 2))]
@@ -163,7 +163,7 @@ class _SubjectTabs extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: s == selected ? AppColors.primary : Colors.grey[600],
+                      color: s == selected ? AppColors.primary : AppColors.grey600,
                     ),
                   ),
                 ),
@@ -190,9 +190,9 @@ class _ExamCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey[200]!),
+        border: Border.all(color: AppColors.grey200),
       ),
       child: Material(
         color: Colors.transparent,
@@ -214,7 +214,7 @@ class _ExamCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(trExamTitle(exam.title),
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.black87)),
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.black87)),
                       const SizedBox(height: 4),
                       Text(tr('{subject}・{n}問', {'subject': trData(exam.subject), 'n': total}), style: TextStyle(fontSize: 12, color: Colors.grey[600])),
                     ],
@@ -226,13 +226,13 @@ class _ExamCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text('$solved/$total',
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black54)),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.black54)),
                       const SizedBox(height: 4),
                       ClipRRect(
                         borderRadius: BorderRadius.circular(4),
                         child: LinearProgressIndicator(
                           value: total > 0 ? (solved / total).clamp(0.0, 1.0) : 0,
-                          backgroundColor: Colors.grey[200],
+                          backgroundColor: AppColors.grey200,
                           color: done ? AppColors.success : AppColors.primary,
                           minHeight: 6,
                         ),

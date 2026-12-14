@@ -22,7 +22,7 @@ class MockHistoryList extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Column(children: [
         for (var i = 0; i < results.length; i++) ...[
-          if (i > 0) const Divider(height: 1, color: ProgressStyle.line),
+          if (i > 0) Divider(height: 1, color: ProgressStyle.line),
           MockHistoryTile(result: results[i]),
         ],
       ]),
@@ -52,7 +52,7 @@ class MockHistoryTile extends StatelessWidget {
             const SizedBox(height: 3),
             Text(
               tr('{correct}/{total}問正解・{min}分{sec}秒', {'correct': result.correct, 'total': result.total, 'min': time.inMinutes, 'sec': seconds}),
-              style: const TextStyle(fontSize: 10, color: ProgressStyle.muted),
+              style: TextStyle(fontSize: 10, color: ProgressStyle.muted),
             ),
           ]),
         ),

@@ -25,7 +25,7 @@ class LegalScreen extends StatelessWidget {
       children: [
         Text(
           tr('最終更新日：{date}', {'date': DateFormat.yMMMEd(dateLocale).format(legalLastUpdated)}),
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
+          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
         ),
         const SizedBox(height: 12),
         NoteBox(tr('下書き：公開前に、チームと先生が内容を確認します。'), icon: Icons.edit_note_rounded),

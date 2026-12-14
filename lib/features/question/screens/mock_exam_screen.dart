@@ -58,11 +58,11 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
     final isSubjectA = _selectedSubjectIndex == 0;
 
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundSoft,
       appBar: AppBar(
         title: Text(tr('模擬試験')),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.black87,
         elevation: 0,
       ),
       body: SingleChildScrollView(
@@ -75,7 +75,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
               width: double.infinity,
               height: 40,
               decoration: BoxDecoration(
-                color: Colors.grey[200],
+                color: AppColors.grey200,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -87,7 +87,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                         alignment: Alignment.center,
                         margin: const EdgeInsets.all(3),
                         decoration: BoxDecoration(
-                          color: isSubjectA ? Colors.white : Colors.transparent,
+                          color: isSubjectA ? AppColors.surface : Colors.transparent,
                           borderRadius: BorderRadius.circular(6),
                           boxShadow: isSubjectA
                               ? [const BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))]
@@ -98,7 +98,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: isSubjectA ? AppColors.primary : Colors.grey[600],
+                            color: isSubjectA ? AppColors.primary : AppColors.grey600,
                           ),
                         ),
                       ),
@@ -111,7 +111,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                         alignment: Alignment.center,
                         margin: const EdgeInsets.all(3),
                         decoration: BoxDecoration(
-                          color: !isSubjectA ? Colors.white : Colors.transparent,
+                          color: !isSubjectA ? AppColors.surface : Colors.transparent,
                           borderRadius: BorderRadius.circular(6),
                           boxShadow: !isSubjectA
                               ? [const BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))]
@@ -122,7 +122,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w500,
-                            color: !isSubjectA ? AppColors.primary : Colors.grey[600],
+                            color: !isSubjectA ? AppColors.primary : AppColors.grey600,
                           ),
                         ),
                       ),
@@ -136,9 +136,9 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
             // ② 試験情報カード群
             Container(
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Colors.grey[200]!),
+                border: Border.all(color: AppColors.grey200),
               ),
               child: Column(
                 children: [
@@ -176,7 +176,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
             Center(
               child: Text(
                 tr('答えは最後にまとめて表示されます'),
-                style: TextStyle(color: Colors.grey, fontSize: 12),
+                style: TextStyle(color: AppColors.grey600, fontSize: 12),
               ),
             ),
             const SizedBox(height: 32),
@@ -233,10 +233,10 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black87,
+                    color: AppColors.black87,
                   ),
                 ),
                 if (subtitle.isNotEmpty) ...[
@@ -245,7 +245,7 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
                     subtitle,
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.grey[600],
+                      color: AppColors.grey600,
                     ),
                   ),
                 ],
@@ -254,10 +254,10 @@ class _MockExamScreenState extends ConsumerState<MockExamScreen> {
           ),
           Text(
             trailing,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Colors.black87,
+              color: AppColors.black87,
             ),
           ),
         ],

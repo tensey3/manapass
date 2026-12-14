@@ -37,7 +37,7 @@ class DateChangeButton extends StatelessWidget {
                       ),
                       Text(
                         tr('あと{n}日', {'n': daysLeft}),
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
                       ),
                     ],
                   ),

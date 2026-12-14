@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/theme_options.dart';
 import 'settings_page.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// フォントの選択肢1つ。見本の文字はそのフォントで表示する。
 class FontPickerRow extends StatelessWidget {
@@ -15,7 +16,7 @@ class FontPickerRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(SettingsStyle.buttonRadius);
     return Material(
-      color: selected ? SettingsStyle.tint : Colors.white,
+      color: selected ? SettingsStyle.tint : AppColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
         side: BorderSide(color: selected ? SettingsStyle.primary : SettingsStyle.line, width: 2),
@@ -37,7 +38,7 @@ class FontPickerRow extends StatelessWidget {
                     ),
                     Text(
                       family,
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
                     ),
                   ],
                 ),

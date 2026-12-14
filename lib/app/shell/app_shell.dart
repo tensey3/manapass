@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'side_menu.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.location, required this.child});
@@ -26,7 +27,7 @@ class AppShell extends StatelessWidget {
         }
         return Scaffold(
           appBar: AppBar(
-            backgroundColor: Colors.white,
+            backgroundColor: AppColors.background,
             surfaceTintColor: Colors.transparent,
           ),
           drawer: Drawer(child: menu),

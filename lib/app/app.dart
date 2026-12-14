@@ -20,14 +20,23 @@ class App extends ConsumerWidget {
     // 設定で選んだ言語。変わったら ThemeRefresher が全部の画面を描き直す
     final language = ref.watch(settingsProvider.select((s) => s.valueOrNull?.language)) ?? 'ja';
     appLanguage = language;
-    final theme = AppTheme.light;
+    // 設定の「モード」：ライト / ダーク / 端末に合わせる（端末の明るさが変わると、ここが描き直される）
+    final mode = ref.watch(settingsProvider.select((s) => s.valueOrNull?.themeMode)) ?? ThemeMode.system;
+    final dark = switch (mode) {
+      ThemeMode.dark => true,
+      ThemeMode.light => false,
+      ThemeMode.system => MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+    };
+    AppColors.useDark(dark);
+    final theme = dark ? AppTheme.dark : AppTheme.light;
 
     return MaterialApp.router(
       title: 'まなパス',
       debugShowCheckedModeBanner: false,
       theme: font == null ? theme : theme.copyWith(textTheme: fontTextTheme(font, theme.textTheme)),
       routerConfig: appRouter,
-      builder: (context, child) => ThemeRefresher(refreshKey: '$themeId/$language', child: child ?? const SizedBox()),
+      builder: (context, child) =>
+          ThemeRefresher(refreshKey: '$themeId/$language/$dark', child: child ?? const SizedBox()),
     );
   }
 }

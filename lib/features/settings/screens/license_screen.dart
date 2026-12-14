@@ -84,7 +84,7 @@ class _Section extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               note!,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: SettingsStyle.warningText),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: SettingsStyle.warningText),
             ),
           ],
         ],

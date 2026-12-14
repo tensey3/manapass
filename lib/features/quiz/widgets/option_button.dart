@@ -14,10 +14,10 @@ const _correctColor = AppColors.success;
 const _wrongColor = Color(0xFFE5484D);
 
 (Color border, Color fill, Color circle, IconData? icon) _colors(ChoiceState state) => switch (state) {
-      ChoiceState.idle || ChoiceState.dimmed => (AppColors.track, Colors.white, AppColors.track, null),
+      ChoiceState.idle || ChoiceState.dimmed => (AppColors.track, AppColors.surface, AppColors.track, null),
       ChoiceState.selected => (AppColors.primary, AppColors.menuSelectedBg, AppColors.primary, null),
-      ChoiceState.correct => (_correctColor, const Color(0xFFEAF8EC), _correctColor, Icons.check_circle_rounded),
-      ChoiceState.wrong => (_wrongColor, const Color(0xFFFDECEC), _wrongColor, Icons.cancel_rounded),
+      ChoiceState.correct => (_correctColor, AppColors.successBg, _correctColor, Icons.check_circle_rounded),
+      ChoiceState.wrong => (_wrongColor, AppColors.wrongBg, _wrongColor, Icons.cancel_rounded),
     };
 
 /// 文章の選択肢（ア + 文）。

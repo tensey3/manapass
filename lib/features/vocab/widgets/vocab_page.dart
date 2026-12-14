@@ -8,25 +8,26 @@ import 'package:testflutter/core/l10n/tr.dart';
 /// 単語帳で使う色と角の丸さ。
 abstract final class VocabStyle {
   static Color get primary => AppColors.primary;
-  static const ink = AppColors.textStrong;
-  static const muted = AppColors.textMuted;
+  static Color get ink => AppColors.textStrong;
+  static Color get muted => AppColors.textMuted;
   static const correct = AppColors.success;
   static Color get tint => AppColors.menuSelectedBg;
   static Color get primaryText => AppColors.menuSelectedText;
-  static const line = Color(0xFFE4E8EE);
-  static const soft = Color(0xFFF2F5F9);
-  static const correctText = Color(0xFF1F8A3A);
-  static const warning = Color(0xFFF08C00);
-  static const warningText = Color(0xFFB35C00);
+  static Color get line => AppColors.line;
+  static Color get soft => AppColors.surfaceSoft;
+  static Color get correctText => AppColors.successText;
+  static const warning = AppColors.warning;
+  static Color get warningText => AppColors.warningText;
 
   static const cardRadius = 22.0;
   static const buttonRadius = 16.0;
   static const smallRadius = 14.0;
 
-  static const cardShadow = [
-    BoxShadow(color: Color(0x0F0F1928), offset: Offset(0, 1), blurRadius: 2),
-    BoxShadow(color: Color(0x380F1928), offset: Offset(0, 10), blurRadius: 24, spreadRadius: -10),
-  ];
+  static List<BoxShadow> get cardShadow => [
+        BoxShadow(color: AppColors.pick(0x0F0F1928, 0x33000000), offset: const Offset(0, 1), blurRadius: 2),
+        BoxShadow(
+            color: AppColors.pick(0x380F1928, 0x66000000), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10),
+      ];
 }
 
 /// 単語帳の各ページの枠：タイトル（と戻るボタン）＋中身。PCでは中央に読みやすい幅で表示。
@@ -63,7 +64,7 @@ class VocabPage extends StatelessWidget {
                       IconButton(
                         onPressed: () => vocabBack(context),
                         tooltip: tr('戻る'),
-                        icon: const Icon(Icons.arrow_back_rounded, color: VocabStyle.ink),
+                        icon: Icon(Icons.arrow_back_rounded, color: VocabStyle.ink),
                       ),
                       const SizedBox(width: 4),
                     ],
@@ -73,7 +74,7 @@ class VocabPage extends StatelessWidget {
                       const SizedBox(width: 10),
                       Text(
                         trailing!,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: VocabStyle.muted),
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: VocabStyle.muted),
                       ),
                     ],
                   ],
@@ -110,7 +111,7 @@ class VocabCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(VocabStyle.cardRadius);
     return Container(
-      decoration: BoxDecoration(color: Colors.white, borderRadius: radius, boxShadow: VocabStyle.cardShadow),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: radius, boxShadow: VocabStyle.cardShadow),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
@@ -142,8 +143,8 @@ class VocabOutlinedButton extends StatelessWidget {
         label: Text(label, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
         style: OutlinedButton.styleFrom(
           foregroundColor: VocabStyle.primaryText,
-          backgroundColor: Colors.white,
-          side: const BorderSide(color: VocabStyle.line, width: 2),
+          backgroundColor: AppColors.surface,
+          side: BorderSide(color: VocabStyle.line, width: 2),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(VocabStyle.buttonRadius)),
         ),
       ),

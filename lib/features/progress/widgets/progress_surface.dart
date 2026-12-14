@@ -5,13 +5,13 @@ import 'package:testflutter/core/l10n/tr.dart';
 
 /// 進捗画面で使う色。
 abstract final class ProgressStyle {
-  static const ink = Color(0xFF374151);
-  static const muted = Color(0xFF8C97A8);
+  static Color get ink => AppColors.pick(0xFF374151, 0xFFD5DDE8);
+  static Color get muted => AppColors.pick(0xFF8C97A8, 0xFF93A0B4);
   // テーマカラーに合わせる
   static Color get blue => AppColors.primary;
   static Color get lightBlue => AppColors.menuSelectedBorder;
-  static const line = Color(0xFFEDF0F5);
-  static const track = Color(0xFFF0F3F8);
+  static Color get line => AppColors.pick(0xFFEDF0F5, 0xFF2B3B52);
+  static Color get track => AppColors.pick(0xFFF0F3F8, 0xFF24344A);
   static const green = Color(0xFF32C451);
   static const orange = Color(0xFFF59E0B);
   static const red = Color(0xFFFF5252);
@@ -20,7 +20,7 @@ abstract final class ProgressStyle {
   static Color forAccuracy(int percent) => percent >= 70 ? green : (percent >= 50 ? orange : red);
 }
 
-/// 白いカード（影つき）。
+/// 白い（ダークでは紺色の）カード（影つき）。
 class Surface extends StatelessWidget {
   const Surface({required this.child, this.padding = const EdgeInsets.all(20), super.key});
 
@@ -32,9 +32,9 @@ class Surface extends StatelessWidget {
         width: double.infinity,
         padding: padding,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.surface,
           borderRadius: BorderRadius.circular(18),
-          boxShadow: const [BoxShadow(color: Color(0x10000000), blurRadius: 16, offset: Offset(0, 5))],
+          boxShadow: [BoxShadow(color: AppColors.pick(0x10000000, 0x33000000), blurRadius: 16, offset: const Offset(0, 5))],
         ),
         child: child,
       );

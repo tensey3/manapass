@@ -36,7 +36,7 @@ class WordTile extends StatelessWidget {
                 if (showReading && word.reading != null)
                   Text(
                     word.reading!,
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: VocabStyle.muted),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                   ),
               ],
             ),
@@ -58,7 +58,7 @@ class WordTile extends StatelessWidget {
                     style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                   ),
           ),
-          const Icon(Icons.chevron_right_rounded, color: VocabStyle.muted),
+          Icon(Icons.chevron_right_rounded, color: VocabStyle.muted),
         ],
       ),
     );

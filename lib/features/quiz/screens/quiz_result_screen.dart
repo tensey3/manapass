@@ -32,9 +32,9 @@ class QuizResultScreen extends StatelessWidget {
     final passed = passLine == null ? null : rate >= passLine!;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
         leading: IconButton(
@@ -54,7 +54,7 @@ class QuizResultScreen extends StatelessWidget {
               Text(tr('{score} / {total} 問 正解', {'score': score, 'total': total}),
                   textAlign: TextAlign.center, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
               Text(tr('正答率 {p}%', {'p': (rate * 100).round()}),
-                  textAlign: TextAlign.center, style: const TextStyle(fontSize: 15, color: AppColors.textMuted)),
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: AppColors.textMuted)),
               if (passed != null) ...[
                 const SizedBox(height: 10),
                 Text(
@@ -63,7 +63,7 @@ class QuizResultScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: passed ? AppColors.success : const Color(0xFFE5484D),
+                    color: passed ? AppColors.success : AppColors.wrong,
                   ),
                 ),
               ],
@@ -80,7 +80,7 @@ class QuizResultScreen extends StatelessWidget {
                     children: [
                       Icon(
                         correct[i] ? Icons.circle_outlined : Icons.close_rounded,
-                        color: correct[i] ? AppColors.success : const Color(0xFFE5484D),
+                        color: correct[i] ? AppColors.success : AppColors.wrong,
                       ),
                       const SizedBox(width: 12),
                       if (questions[i].number != null)
@@ -93,7 +93,7 @@ class QuizResultScreen extends StatelessWidget {
                           questions[i].questionText.replaceAll('\n', ' '),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: AppColors.textMuted),
+                          style: TextStyle(color: AppColors.textMuted),
                         ),
                       ),
                     ],

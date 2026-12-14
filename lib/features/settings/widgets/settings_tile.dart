@@ -19,7 +19,7 @@ class SettingsGroup extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(6, 0, 6, 8),
             child: Text(
               title!,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: SettingsStyle.muted),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: SettingsStyle.muted),
             ),
           ),
         SettingsCard(
@@ -31,7 +31,7 @@ class SettingsGroup extends StatelessWidget {
               child: Column(
                 children: [
                   for (var i = 0; i < children.length; i++) ...[
-                    if (i > 0) const Divider(height: 1, indent: 60, color: SettingsStyle.line),
+                    if (i > 0) Divider(height: 1, indent: 60, color: SettingsStyle.line),
                     children[i],
                   ],
                 ],
@@ -92,7 +92,7 @@ class SettingsRow extends StatelessWidget {
                   if (subtitle != null)
                     Text(
                       subtitle!,
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
                     ),
                 ],
               ),
@@ -101,13 +101,13 @@ class SettingsRow extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 value!,
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
               ),
             ],
             if (trailing != null)
               trailing!
             else if (onTap != null)
-              const Icon(Icons.chevron_right_rounded, color: SettingsStyle.muted),
+              Icon(Icons.chevron_right_rounded, color: SettingsStyle.muted),
           ],
         ),
       ),

@@ -6,6 +6,7 @@ import '../widgets/retry_all_button.dart';
 import '../widgets/weak_area_card.dart';
 import '../widgets/wrong_question_tile.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// 復習画面（左サイドバーは app/shell 側。ここは中身だけ）。画面ID: review
 ///
@@ -105,7 +106,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   Text(
                     tr('{n}問', {'n': d.wrong.length}),
                     style: t.bodyMedium
-                        ?.copyWith(color: Colors.grey.shade600),
+                        ?.copyWith(color: AppColors.grey600),
                   ),
                 ],
               ),
@@ -169,7 +170,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       child: Text(
                         tr('この分野の間違えた問題はありません'),
                         style: t.bodyMedium
-                            ?.copyWith(color: Colors.grey.shade600),
+                            ?.copyWith(color: AppColors.grey600),
                       ),
                     ),
                   ),

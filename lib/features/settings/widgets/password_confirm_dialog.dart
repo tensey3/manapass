@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'settings_page.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// パスワードを入れてもらってから、元に戻せない操作をする確認画面。
 /// [onConfirm] は失敗したらメッセージを、成功したら null を返す。
@@ -69,7 +70,7 @@ class _PasswordConfirmDialogState extends State<_PasswordConfirmDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SettingsStyle.cardRadius)),
       title: Text(widget.title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
@@ -77,7 +78,7 @@ class _PasswordConfirmDialogState extends State<_PasswordConfirmDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(widget.message, style: const TextStyle(fontSize: 15, color: SettingsStyle.muted)),
+          Text(widget.message, style: TextStyle(fontSize: 15, color: SettingsStyle.muted)),
           const SizedBox(height: 16),
           TextField(
             controller: _password,
@@ -113,7 +114,7 @@ class _PasswordConfirmDialogState extends State<_PasswordConfirmDialog> {
               ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5))
               : Text(
                   widget.ok,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: SettingsStyle.wrongText),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: SettingsStyle.wrongText),
                 ),
         ),
       ],

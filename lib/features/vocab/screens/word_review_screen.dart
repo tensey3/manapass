@@ -8,6 +8,7 @@ import '../widgets/english_fallback_note.dart';
 import '../widgets/vocab_page.dart';
 import '../widgets/word_label_chip.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// 単語帳の単語のカード。カードを押すと意味が見える。
 /// そのあと「まだ」か「覚えた」を選ぶ。最後に覚えた数を表示する。
@@ -73,7 +74,7 @@ class _ReviewState extends State<_Review> {
               IconButton(
                 onPressed: () => vocabBack(context),
                 tooltip: tr('閉じる'),
-                icon: const Icon(Icons.close_rounded, color: VocabStyle.muted, size: 28),
+                icon: Icon(Icons.close_rounded, color: VocabStyle.muted, size: 28),
               ),
               Expanded(
                 child: ClipRRect(
@@ -89,7 +90,7 @@ class _ReviewState extends State<_Review> {
               const SizedBox(width: 12),
               Text(
                 '${_done ? _total : _index + 1}/$_total',
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: VocabStyle.muted),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: VocabStyle.muted),
               ),
             ],
           ),
@@ -124,7 +125,7 @@ class _ReviewState extends State<_Review> {
                         key: ValueKey('$_index-$_flipped'),
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.surface,
                           borderRadius: BorderRadius.circular(VocabStyle.cardRadius),
                           boxShadow: VocabStyle.cardShadow,
                         ),
@@ -187,14 +188,14 @@ class _ReviewState extends State<_Review> {
           if (widget.showReading && word.reading != null)
             Text(
               word.reading!,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: VocabStyle.muted),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: VocabStyle.muted),
             ),
           Text(
             word.text,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, height: 1.3),
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 18, horizontal: 40),
             child: Divider(color: VocabStyle.line, thickness: 2),
           ),
@@ -241,7 +242,7 @@ class _ReviewState extends State<_Review> {
                           ),
                           TextSpan(
                             text: '/$_total',
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: VocabStyle.muted),
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                           ),
                         ]),
                       ),
@@ -253,7 +254,7 @@ class _ReviewState extends State<_Review> {
               Text(tr('おつかれさま！'), style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900)),
               Text(
                 tr('覚えた単語 {n}語', {'n': _known}),
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: VocabStyle.muted),
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: VocabStyle.muted),
               ),
               const SizedBox(height: 28),
               VocabFilledButton(label: tr('もどる'), onPressed: () => vocabBack(context)),

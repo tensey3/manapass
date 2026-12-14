@@ -63,7 +63,7 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
                   Text(
                     word.reading!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: VocabStyle.muted),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: VocabStyle.muted),
                   ),
                 Text(
                   word.text,
@@ -116,7 +116,7 @@ class _VocabDetailScreenState extends ConsumerState<VocabDetailScreen> {
   }
 
   List<Widget> _relatedQuestions(AsyncValue<List<Question>> related, String word) {
-    const muted = TextStyle(fontSize: 14, color: VocabStyle.muted);
+    final muted = TextStyle(fontSize: 14, color: VocabStyle.muted);
     return related.when(
       loading: () => const [
         Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator())),

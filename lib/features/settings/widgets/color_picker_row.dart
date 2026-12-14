@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/theme_options.dart';
 import 'settings_page.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// テーマカラーの丸を並べたもの。選ぶとチェックが付く。
 class ColorPickerRow extends StatelessWidget {
@@ -67,7 +68,7 @@ class _ColorDot extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: preset.accent,
                             shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 2),
+                            border: Border.all(color: AppColors.surface, width: 2),
                           ),
                         ),
                 ),

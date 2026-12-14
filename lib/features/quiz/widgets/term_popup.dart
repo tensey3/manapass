@@ -69,7 +69,7 @@ class _TermPopupState extends ConsumerState<TermPopup> {
                   const SizedBox(width: 12),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 3),
-                    child: Text(word.reading!, style: const TextStyle(fontSize: 16, color: AppColors.textMuted)),
+                    child: Text(word.reading!, style: TextStyle(fontSize: 16, color: AppColors.textMuted)),
                   ),
                 ],
               ],

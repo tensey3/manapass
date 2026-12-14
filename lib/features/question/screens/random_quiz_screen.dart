@@ -83,11 +83,11 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[50],
+      backgroundColor: AppColors.backgroundSoft,
       appBar: AppBar(
         title: Text(widget.questionIds == null ? tr('ランダムクイズ') : tr('間違えた問題の解き直し')),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
+        backgroundColor: AppColors.background,
+        foregroundColor: AppColors.black87,
         elevation: 0,
       ),
       body: _loading
@@ -144,7 +144,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
               onSelectionChanged: (s) => setState(() => _count = s.first),
             ),
             const SizedBox(height: 16),
-            Text(tr('出題できる問題：{n}問', {'n': pool}), style: const TextStyle(color: AppColors.textMuted)),
+            Text(tr('出題できる問題：{n}問', {'n': pool}), style: TextStyle(color: AppColors.textMuted)),
             const SizedBox(height: 32),
             FilledButton(
               style: FilledButton.styleFrom(

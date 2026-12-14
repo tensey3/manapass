@@ -4,23 +4,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/settings_controller.dart';
 import 'settings_page.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// 言語の名前は、それぞれの言語で書く。
 const languageNames = {'ja': '日本語', 'en': 'English', 'de': 'Deutsch', 'ru': 'Русский', 'es': 'Español'};
 
 /// 下から出る言語の選択シート。
+/// 横長の画面（PC のブラウザなど）では下のシートが低くなるので、入りきらなければスクロールする。
 void showLanguageSheet(BuildContext context, WidgetRef ref) {
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
-    backgroundColor: Colors.white,
+    isScrollControlled: true,
+    backgroundColor: AppColors.surface,
     constraints: const BoxConstraints(maxWidth: 560),
     builder: (sheetContext) => Consumer(
       builder: (context, ref, _) {
         final current = ref.watch(settingsProvider).valueOrNull?.language;
         return SafeArea(
           top: false,
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,

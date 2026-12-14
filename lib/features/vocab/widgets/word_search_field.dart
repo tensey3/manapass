@@ -18,8 +18,8 @@ class WordSearchField extends StatelessWidget {
       style: const TextStyle(fontSize: 16),
       decoration: InputDecoration(
         hintText: tr('検索'),
-        hintStyle: const TextStyle(fontSize: 16, color: VocabStyle.muted),
-        prefixIcon: const Icon(Icons.search_rounded, color: VocabStyle.muted),
+        hintStyle: TextStyle(fontSize: 16, color: VocabStyle.muted),
+        prefixIcon: Icon(Icons.search_rounded, color: VocabStyle.muted),
         filled: true,
         fillColor: VocabStyle.soft,
         contentPadding: const EdgeInsets.symmetric(vertical: 14),

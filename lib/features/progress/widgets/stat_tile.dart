@@ -55,7 +55,7 @@ class StatTile extends StatelessWidget {
             style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 4),
-          Text(label, style: const TextStyle(color: ProgressStyle.muted, fontSize: 11)),
+          Text(label, style: TextStyle(color: ProgressStyle.muted, fontSize: 11)),
         ],
       ),
     );

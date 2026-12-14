@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'settings_page.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// グレーの枠の中から1つ選ぶボタン（例：小 / 中 / 大、ライト / ダーク）。
 class PillTabs extends StatelessWidget {
@@ -25,7 +26,7 @@ class PillTabs extends StatelessWidget {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 180),
                 decoration: BoxDecoration(
-                  color: i == selected ? Colors.white : Colors.transparent,
+                  color: i == selected ? AppColors.surface : Colors.transparent,
                   borderRadius: BorderRadius.circular(SettingsStyle.smallRadius),
                   boxShadow: i == selected ? SettingsStyle.cardShadow : null,
                 ),

@@ -131,7 +131,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
   Widget build(BuildContext context) {
     final total = widget.questions.length;
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -143,7 +143,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
                     tooltip: tr('閉じる'),
-                    icon: const Icon(Icons.close_rounded, color: AppColors.textMuted, size: 28),
+                    icon: Icon(Icons.close_rounded, color: AppColors.textMuted, size: 28),
                   ),
                   Expanded(
                     child: Text(widget.title,
@@ -151,7 +151,7 @@ class _QuestionAnswerScreenState extends ConsumerState<QuestionAnswerScreen> {
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                   ),
                   Text('${_index + 1} / $total',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.textMuted)),
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.textMuted)),
                   const SizedBox(width: 10),
                   const FuriganaToggleButton(),
                 ],

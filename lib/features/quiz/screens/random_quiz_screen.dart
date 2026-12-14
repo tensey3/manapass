@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/question.dart';
 import '../../../data/repositories/question_repository.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 class RandomQuizScreen extends ConsumerStatefulWidget {
   final List<String>? questionIds;
@@ -78,18 +79,18 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.black87),
+          icon: Icon(Icons.close, color: AppColors.black87),
           onPressed: () => Navigator.of(context).pop(true),
         ),
-        title: const Text(
+        title: Text(
           '復習クイズ',
           style: TextStyle(
-            color: Colors.black87,
+            color: AppColors.black87,
             fontSize: 16,
             fontWeight: FontWeight.bold,
           ),
@@ -156,7 +157,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                       '${question.category} ・ 問${safeIndex + 1}',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.grey.shade600,
+                        color: AppColors.grey600,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -164,7 +165,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                       '${safeIndex + 1} / ${questions.length}',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.grey.shade600,
+                        color: AppColors.grey600,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -176,17 +177,17 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 6,
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: AppColors.grey200,
                   ),
                 ),
                 const SizedBox(height: 24),
                 Text(
                   question.question,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     height: 1.5,
-                    color: Colors.black87,
+                    color: AppColors.black87,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -201,10 +202,10 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 12),
                         decoration: BoxDecoration(
-                          color: isSelected ? Colors.blue.shade50 : Colors.white,
+                          color: isSelected ? AppColors.selectedBlueBg : AppColors.surface,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isSelected ? Colors.blue : Colors.grey.shade300,
+                            color: isSelected ? Colors.blue : AppColors.grey300,
                             width: isSelected ? 2 : 1,
                           ),
                         ),
@@ -216,7 +217,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                               : (val) => setState(() => _selectedIndex = val),
                           title: Text(
                             '$prefix${choices[index]}',
-                            style: const TextStyle(fontSize: 15, color: Colors.black87),
+                            style: TextStyle(fontSize: 15, color: AppColors.black87),
                           ),
                         ),
                       );
@@ -248,7 +249,7 @@ class _RandomQuizScreenState extends ConsumerState<RandomQuizScreen> {
                           const SizedBox(height: 6),
                           Text(
                             question.explanation,
-                            style: const TextStyle(fontSize: 14, color: Colors.black87),
+                            style: TextStyle(fontSize: 14, color: AppColors.black87),
                           ),
                         ],
                       ],

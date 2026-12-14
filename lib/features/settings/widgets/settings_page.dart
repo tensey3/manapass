@@ -8,25 +8,26 @@ import 'package:testflutter/core/l10n/tr.dart';
 /// 設定画面で使う色と角の丸さ。
 abstract final class SettingsStyle {
   static Color get primary => AppColors.primary;
-  static const ink = AppColors.textStrong;
-  static const muted = AppColors.textMuted;
+  static Color get ink => AppColors.textStrong;
+  static Color get muted => AppColors.textMuted;
   static const correct = AppColors.success;
   static Color get tint => AppColors.menuSelectedBg; // 選択中の項目の薄い背景
   static Color get primaryText => AppColors.menuSelectedText; // 薄い背景の上の文字
-  static const line = Color(0xFFE4E8EE);
-  static const soft = Color(0xFFF2F5F9);
-  static const wrongText = Color(0xFFC62828);
-  static const warning = Color(0xFFF08C00);
-  static const warningText = Color(0xFFB35C00);
+  static Color get line => AppColors.line;
+  static Color get soft => AppColors.surfaceSoft;
+  static Color get wrongText => AppColors.wrongText;
+  static const warning = AppColors.warning;
+  static Color get warningText => AppColors.warningText;
 
   static const cardRadius = 22.0;
   static const buttonRadius = 16.0;
   static const smallRadius = 14.0;
 
-  static const cardShadow = [
-    BoxShadow(color: Color(0x0F0F1928), offset: Offset(0, 1), blurRadius: 2),
-    BoxShadow(color: Color(0x380F1928), offset: Offset(0, 10), blurRadius: 24, spreadRadius: -10),
-  ];
+  static List<BoxShadow> get cardShadow => [
+        BoxShadow(color: AppColors.pick(0x0F0F1928, 0x33000000), offset: const Offset(0, 1), blurRadius: 2),
+        BoxShadow(
+            color: AppColors.pick(0x380F1928, 0x66000000), offset: const Offset(0, 10), blurRadius: 24, spreadRadius: -10),
+      ];
 }
 
 /// 設定の各ページの枠：タイトル（と戻るボタン）＋中身。PCでは中央に読みやすい幅で表示。
@@ -63,7 +64,7 @@ class SettingsPage extends StatelessWidget {
                       IconButton(
                         onPressed: () => _back(context),
                         tooltip: tr('戻る'),
-                        icon: const Icon(Icons.arrow_back_rounded, color: SettingsStyle.ink),
+                        icon: Icon(Icons.arrow_back_rounded, color: SettingsStyle.ink),
                       ),
                       const SizedBox(width: 4),
                     ],
@@ -95,7 +96,7 @@ class SettingsCard extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.surface,
         borderRadius: BorderRadius.circular(SettingsStyle.cardRadius),
         boxShadow: SettingsStyle.cardShadow,
       ),
@@ -141,7 +142,7 @@ class NoteBox extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: SettingsStyle.warningText),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900, color: SettingsStyle.warningText),
             ),
           ),
         ],

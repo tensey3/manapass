@@ -27,7 +27,7 @@ class JudgeBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
       decoration: BoxDecoration(
-        color: Color.alphaBlend(color.withValues(alpha: 0.10), Colors.white),
+        color: Color.alphaBlend(color.withValues(alpha: AppColors.isDark ? 0.18 : 0.10), AppColors.surface),
         border: Border(top: BorderSide(color: color.withValues(alpha: 0.4), width: 2)),
       ),
       child: SafeArea(

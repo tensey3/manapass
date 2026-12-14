@@ -2,6 +2,7 @@
 
 import '../providers/review_data_source.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// 間違えた問題カード（設計書 No.22〜30）：×アイコン・分野チップ・問題本文
 /// ※既存の wrong_question_card.dart には触れないよう、別名で作成。
@@ -43,13 +44,13 @@ class WrongQuestionTile extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 2),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE3F1FF),
+                        color: AppColors.infoBg,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
                         trData(question.category),
                         style: t.bodySmall?.copyWith(
-                            color: const Color(0xFF1E78D6),
+                            color: AppColors.infoText,
                             fontWeight: FontWeight.w600),
                       ),
                     ),

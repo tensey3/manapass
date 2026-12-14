@@ -32,7 +32,7 @@ class _SubjectRow extends StatelessWidget {
     return Container(
       constraints: const BoxConstraints(minHeight: 52),
       decoration: BoxDecoration(
-        border: last ? null : const Border(bottom: BorderSide(color: ProgressStyle.line)),
+        border: last ? null : Border(bottom: BorderSide(color: ProgressStyle.line)),
       ),
       child: Row(children: [
         SizedBox(
@@ -57,7 +57,7 @@ class _SubjectRow extends StatelessWidget {
           child: Text(
             percent == null ? '—' : '$percent%',
             textAlign: TextAlign.right,
-            style: const TextStyle(fontSize: 11, color: ProgressStyle.muted),
+            style: TextStyle(fontSize: 11, color: ProgressStyle.muted),
           ),
         ),
       ]),

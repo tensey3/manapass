@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'progress_surface.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// 今週の学習時間の棒グラフ（月〜日）。
 /// 今日の棒は濃い色で、上に時間を表示する。どの棒もマウスを乗せる / 長押しで時間が見える。
@@ -40,7 +41,7 @@ class WeeklyTimeChart extends StatelessWidget {
             ],
           ),
         ),
-        const Divider(height: 1, thickness: 1, color: Color(0xFFDCE4EE)),
+        Divider(height: 1, thickness: 1, color: AppColors.pick(0xFFDCE4EE, 0xFF2B3B52)),
         const SizedBox(height: 10),
         Row(children: [
           for (var i = 0; i < 7; i++)

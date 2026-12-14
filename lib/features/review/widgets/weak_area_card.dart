@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../providers/review_data_source.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// 苦手分野カード（設計書 No.12〜20）：分野名・進捗バー(正答率)・%・「>」
 class WeakAreaCard extends StatelessWidget {
@@ -54,7 +55,7 @@ class WeakAreaCard extends StatelessWidget {
                     value: area.accuracy.clamp(0.0, 1.0),
                     minHeight: 10,
                     color: const Color(0xFFF08C00),
-                    backgroundColor: const Color(0xFFEDF1F6),
+                    backgroundColor: AppColors.pick(0xFFEDF1F6, 0xFF2B3B52),
                   ),
                 ),
               ),

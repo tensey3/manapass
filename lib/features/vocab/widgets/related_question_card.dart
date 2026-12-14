@@ -36,7 +36,7 @@ class _RelatedQuestionCardState extends State<RelatedQuestionCard> {
                 Expanded(
                   child: Text(
                     questionSourceLabel(q),
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: VocabStyle.muted),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: VocabStyle.muted),
                   ),
                 ),
                 Icon(
@@ -57,7 +57,7 @@ class _RelatedQuestionCardState extends State<RelatedQuestionCard> {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text.rich(
-                    _highlight(choice, widget.word, const TextStyle(fontSize: 14, color: VocabStyle.ink)),
+                    _highlight(choice, widget.word, TextStyle(fontSize: 14, color: VocabStyle.ink)),
                   ),
                 ),
             ],

@@ -19,6 +19,7 @@ import '../../features/question/screens/random_quiz_screen.dart';
 import '../../features/question/screens/mock_exam_screen.dart';
 import '../../features/question/screens/photo_add_screen.dart';
 import '../../features/review/providers/review_data_source.dart';
+import '../../core/theme/always_light.dart';
 import '../shell/app_shell.dart';
 import 'routes.dart';
 import 'package:testflutter/core/l10n/tr.dart';
@@ -32,22 +33,22 @@ final appRouter = GoRouter(
   initialLocation: Routes.signIn,
 
   routes: [
-    // 認証画面（サイドメニューなし）
+    // 認証画面（サイドメニューなし）。ダークモードにはしない（いつもライトで表示）
     GoRoute(
       path: Routes.signIn,
-      builder: (context, state) => const SignInScreen(),
+      builder: (context, state) => const AlwaysLight(child: SignInScreen()),
     ),
     GoRoute(
       path: Routes.emailLogin,
-      builder: (context, state) => const EmailLoginScreen(),
+      builder: (context, state) => const AlwaysLight(child: EmailLoginScreen()),
     ),
     GoRoute(
       path: Routes.accountCreate,
-      builder: (context, state) => const AccountCreateScreen(),
+      builder: (context, state) => const AlwaysLight(child: AccountCreateScreen()),
     ),
     GoRoute(
       path: Routes.resetPassword,
-      builder: (context, state) => const ResetPasswordScreen(),
+      builder: (context, state) => const AlwaysLight(child: ResetPasswordScreen()),
     ),
 
     // メイン画面（サイドメニューあり）

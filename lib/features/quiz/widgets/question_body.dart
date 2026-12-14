@@ -29,7 +29,7 @@ class QuestionBody extends ConsumerWidget {
       children: [
         if (question.source != null) ...[
           // IPA の決まり：問題には出典を書く
-          Text(question.source!, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+          Text(question.source!, style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
           const SizedBox(height: 12),
         ],
         for (final block in blocks) ...[
@@ -216,7 +216,7 @@ class _CodeBlock extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F7FB),
+        color: AppColors.pick(0xFFF5F7FB, 0xFF1F2E44),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: AppColors.track),
       ),

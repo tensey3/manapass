@@ -9,6 +9,7 @@ import '../widgets/password_confirm_dialog.dart';
 import '../widgets/settings_page.dart';
 import '../widgets/settings_tile.dart';
 import 'package:testflutter/core/l10n/tr.dart';
+import 'package:testflutter/core/theme/app_theme.dart';
 
 /// アカウント：ログイン中のユーザー、同期、ログアウト、アカウント削除。
 class AccountScreen extends ConsumerWidget {
@@ -103,7 +104,7 @@ class AccountScreen extends ConsumerWidget {
                         account.email,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: SettingsStyle.muted),
                       ),
                   ],
                 ),
@@ -133,8 +134,8 @@ class AccountScreen extends ConsumerWidget {
             label: Text(tr('ログアウト'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)),
             style: OutlinedButton.styleFrom(
               foregroundColor: SettingsStyle.primaryText,
-              backgroundColor: Colors.white,
-              side: const BorderSide(color: SettingsStyle.line, width: 2),
+              backgroundColor: AppColors.surface,
+              side: BorderSide(color: SettingsStyle.line, width: 2),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SettingsStyle.buttonRadius)),
             ),
           ),

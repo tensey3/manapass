@@ -192,7 +192,7 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
         if (!didPop) _confirmQuit();
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: AppColors.background,
         body: SafeArea(
           child: Column(
             children: [
@@ -203,19 +203,19 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
                     IconButton(
                       onPressed: _confirmQuit,
                       tooltip: tr('やめる'),
-                      icon: const Icon(Icons.close_rounded, color: AppColors.textMuted, size: 28),
+                      icon: Icon(Icons.close_rounded, color: AppColors.textMuted, size: 28),
                     ),
                     Expanded(
                       child: Text('${_index + 1} / $_total',
                           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
                     ),
-                    Icon(Icons.timer_outlined, color: hurry ? const Color(0xFFE5484D) : AppColors.textMuted),
+                    Icon(Icons.timer_outlined, color: hurry ? AppColors.wrong : AppColors.textMuted),
                     const SizedBox(width: 4),
                     Text('$mm:$ss',
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w800,
-                          color: hurry ? const Color(0xFFE5484D) : AppColors.textStrong,
+                          color: hurry ? AppColors.wrong : AppColors.textStrong,
                         )),
                     const SizedBox(width: 8),
                     const FuriganaToggleButton(),
@@ -248,7 +248,7 @@ class _MockExamSessionScreenState extends ConsumerState<MockExamSessionScreen> {
               ),
               Container(
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
-                decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.track, width: 2))),
+                decoration: BoxDecoration(border: Border(top: BorderSide(color: AppColors.track, width: 2))),
                 child: Row(
                   children: [
                     OutlinedButton(
